@@ -54,14 +54,14 @@ lsp-server = { version = "0.10.0" }
 # 0.97 can't parse a URI with `[`, as in a Next.js route, which `url` leaves
 # unescaped, so a diagnostic in such a file would be lost.
 lsp-types = { version = "0.95.1" }
-oxc_allocator = { version = "0.156.0" }
-oxc_ast = { version = "0.156.0" }
-oxc_ast_visit = { version = "0.156.0" }
-oxc_diagnostics = { version = "0.156.0" }
-oxc_parser = { version = "0.156.0" }
+oxc_allocator = { version = "0.161.0" }
+oxc_ast = { version = "0.161.0" }
+oxc_ast_visit = { version = "0.161.0" }
+oxc_diagnostics = { version = "0.161.0" }
+oxc_parser = { version = "0.161.0" }
 oxc_resolver = { version = "11.24.3" }
-oxc_span = { version = "0.156.0" }
-oxc_str = { version = "0.156.0" }
+oxc_span = { version = "0.161.0" }
+oxc_str = { version = "0.161.0" }
 path-absolutize = { version = "4.0.1" }
 pretty_assertions = { version = "1.4.1" }
 proc-macro2 = { version = "1.0.107" }

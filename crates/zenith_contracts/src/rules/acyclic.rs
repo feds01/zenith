@@ -59,8 +59,9 @@ impl Acyclic {
         depth: u32,
         violations: &mut Vec<Violation>,
     ) {
-        // 1. Nominate the dependencies that break the cycles, with the units in order
-        //    of their labels, so that ties go to the first label, as in grimp.
+        // 1. Nominate the dependencies that break the cycles, with the units in
+        //    order of their labels, so that ties go to the first label, as in
+        //    grimp.
         let mut ordered: Vec<&Unit> = units.iter().collect();
         ordered.sort_by(|a, b| a.label.cmp(&b.label));
         let members: Vec<NodeSet> = ordered.iter().map(|unit| unit.members.clone()).collect();
@@ -79,8 +80,9 @@ impl Acyclic {
                         imports.push(Link::new(view, statements, member, target));
                     }
                 }
-                // The path back from the imported unit ends with the importer, which
-                // starts the cycle. Every breaker is on a cycle, so there is one.
+                // The path back from the imported unit ends with the importer,
+                // which starts the cycle. Every breaker is on a
+                // cycle, so there is one.
                 let back = unit_graph
                     .find_path(dependency.imported, dependency.importer)
                     .expect("a cycle breaker is on a cycle");
@@ -102,8 +104,8 @@ impl Acyclic {
             violations.push(Violation::Cycle { scope, breakers });
         }
 
-        // 2. Check the children of each directory unit as units of their own, without
-        //    the members that the unit leaves out.
+        // 2. Check the children of each directory unit as units of their own,
+        //    without the members that the unit leaves out.
         if depth == 0 {
             return;
         }

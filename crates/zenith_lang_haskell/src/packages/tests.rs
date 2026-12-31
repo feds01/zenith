@@ -212,8 +212,8 @@ fn reads_the_entries_of_package_databases() {
         ("acme-core-0.1.0.0-inplace", &["Acme.Core".to_owned(), "Acme.Core.Types".to_owned()][..])
     );
 
-    // `base` re-exports modules of `ghc-bignum`, which are its own to who imports
-    // them.
+    // `base` re-exports modules of `ghc-bignum`, which are its own to who
+    // imports them.
     let base = Installed::parse(include_str!("fixtures/base.conf")).unwrap();
     assert!(base.exposed.iter().any(|module| module == "Data.List"));
     assert!(base.exposed.iter().any(|module| module == "GHC.Num.Integer"));

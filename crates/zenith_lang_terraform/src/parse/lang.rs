@@ -16,8 +16,8 @@ impl TerraformFile {
     /// and to every reference in a block or an attribute that starts on it, so
     /// a comment above a `module` block suppresses its source.
     pub(crate) fn into_parsed(self, source: &str) -> ParsedFile {
-        // 1. Read the suppressions, each covering the blocks and attributes that start
-        //    on its target line.
+        // 1. Read the suppressions, each covering the blocks and attributes
+        //    that start on its target line.
         let comments = (0..self.comments.len()).map(|index| self.lang_comment(index, source));
         let mut suppressions = Suppression::collect(source, comments);
         for suppression in &mut suppressions {
@@ -27,8 +27,8 @@ impl TerraformFile {
             }
         }
 
-        // 2. Every reference is an import, and a reference that is not a literal is a
-        //    value import that can't be resolved.
+        // 2. Every reference is an import, and a reference that is not a
+        //    literal is a value import that can't be resolved.
         let imports = self
             .references
             .iter()
@@ -60,8 +60,8 @@ impl TerraformFile {
         let comment = &self.comments[index];
         let (start, end) = (comment.range.start() as usize, comment.range.end() as usize);
 
-        // 1. Find the delimiters: `#` and `//` open a line comment, and a block comment
-        //    may be unterminated.
+        // 1. Find the delimiters: `#` and `//` open a line comment, and a block
+        //    comment may be unterminated.
         let text = &source[start..end];
         let (kind, opening, closing) = match comment.block {
             true => {
@@ -71,8 +71,8 @@ impl TerraformFile {
             false => (CommentKind::Line, if text.starts_with('#') { 1 } else { 2 }, 0),
         };
 
-        // 2. Code comes before the comment if it comes before the comments that lead up
-        //    to it on its line.
+        // 2. Code comes before the comment if it comes before the comments that
+        //    lead up to it on its line.
         let mut first = start;
         for previous in self.comments[..index].iter().rev() {
             let (previous_start, previous_end) =
@@ -85,8 +85,8 @@ impl TerraformFile {
         }
         let line_before = source[..first].rsplit('\n').next().unwrap_or_default();
 
-        // 3. The token after the comment is the first thing after it that is not
-        //    whitespace or another comment.
+        // 3. The token after the comment is the first thing after it that is
+        //    not whitespace or another comment.
         let mut attached_to = end;
         let mut following = self.comments[index + 1..].iter();
         loop {

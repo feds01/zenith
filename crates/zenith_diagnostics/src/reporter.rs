@@ -153,8 +153,8 @@ impl<'a> Reporter<'a> {
 
 impl fmt::Display for Reporter<'_> {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        // Each report is rendered apart from the others, so they are rendered in
-        // parallel, and shown in order.
+        // Each report is rendered apart from the others, so they are rendered
+        // in parallel, and shown in order.
         let renderer = self.renderer.clone().short_message(self.style == Style::Short);
         let separator = if self.style == Style::Full { "\n\n" } else { "\n" };
         let rendered: Vec<String> = (self.reports.par_iter())

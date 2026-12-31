@@ -283,9 +283,10 @@ impl<'s> Iterator for Lexer<'s> {
             self.new_line |= white.contains(['\n', '\r', '\x0C']);
             let start = self.offset();
 
-            // 2. A `#` that starts a line is a line of the C preprocessor, such as `#if`,
-            //    or a shebang, `#!`, neither of which is Haskell. Only the lines of
-            //    conditionals tell anything, which is which lexemes go together.
+            // 2. A `#` that starts a line is a line of the C preprocessor, such
+            //    as `#if`, or a shebang, `#!`, neither of which is Haskell.
+            //    Only the lines of conditionals tell anything, which is which
+            //    lexemes go together.
             if self.rest.starts_with('#') && self.starts_line(start) {
                 match Conditional::of(directive(&mut self.rest)) {
                     Some(conditional) => return Some(Lexeme::Conditional(conditional)),
@@ -293,7 +294,8 @@ impl<'s> Iterator for Lexer<'s> {
                 }
             }
 
-            // 3. Take the lexeme, or the comment, or the pragma, that comes next.
+            // 3. Take the lexeme, or the comment, or the pragma, that comes
+            //    next.
             let (lexed, text) = lexeme.with_taken().parse_next(&mut self.rest).ok()?;
             let range = ByteRange::new(start as u32, self.offset() as u32);
             match lexed {
@@ -454,9 +456,10 @@ fn qualified_name(input: &mut &str) -> Result<Lexed> {
     loop {
         conid.parse_next(input)?;
 
-        // A `.` continues the name only when a name or a symbol follows it at once,
-        // and no reserved word is qualified, so `M.where` is `M`, `.` and `where`.
-        // `None` is another module, or the constructor that they qualify.
+        // A `.` continues the name only when a name or a symbol follows it at
+        // once, and no reserved word is qualified, so `M.where` is `M`,
+        // `.` and `where`. `None` is another module, or the constructor
+        // that they qualify.
         let qualified = alt((
             peek(one_of(is_large)).value(None),
             varid.verify(|lexed| *lexed == Lexed::Token(Kind::VarId)).value(Some(Kind::VarId)),

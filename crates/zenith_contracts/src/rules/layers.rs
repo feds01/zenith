@@ -125,8 +125,8 @@ impl Container {
         let graph = units.graph();
         let container_name = container.map(|id| graph.name(id));
 
-        // 1. Resolve the members of each layer. A member that matches nothing is empty,
-        //    so that the layers are the same in every container.
+        // 1. Resolve the members of each layer. A member that matches nothing
+        //    is empty, so that the layers are the same in every container.
         let resolved: Vec<Vec<ResolvedMember>> = config
             .layers
             .iter()
@@ -159,9 +159,10 @@ impl Container {
             }
         }
 
-        // 3. An exhaustive contract declares every child of the container, except the
-        //    ignored ones, matched by their name with or without its extension. A file
-        //    that is one module with the directory beside it is that directory's.
+        // 3. An exhaustive contract declares every child of the container,
+        //    except the ignored ones, matched by their name with or without its
+        //    extension. A file that is one module with the directory beside it
+        //    is that directory's.
         let mut undeclared = Vec::new();
         if let Some(container) = container.filter(|_| config.exhaustive) {
             let roots: Vec<_> = all.iter().flat_map(|(member, _)| &member.roots).collect();

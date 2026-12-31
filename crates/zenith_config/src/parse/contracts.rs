@@ -152,8 +152,9 @@ impl Parser {
                 skip: self.parse_selectors(&table.skip),
             }),
             ContractTable::Encapsulation(table) => {
-                // Importing through an entry point, which often only re-exports, is what
-                // it allows, so it never sees through them.
+                // Importing through an entry point, which often only
+                // re-exports, is what it allows, so it never
+                // sees through them.
                 if let Some(Located { value: Reexports::Transparent, range }) = shared.reexports {
                     self.add_error(ConfigErrorKind::TransparentEncapsulation, Some(*range));
                 }
@@ -204,8 +205,8 @@ impl Parser {
                 Some(table.exhaustive.range),
             );
         }
-        // The index files of the enabled languages, such as Rust's `lib.rs`, are never
-        // children that `exhaustive` requires.
+        // The index files of the enabled languages, such as Rust's `lib.rs`,
+        // are never children that `exhaustive` requires.
         let mut exhaustive_ignores =
             self.parse_patterns(&table.exhaustive_ignores, NamePattern::new);
         let index_files = self.enabled.iter().flat_map(|language| language.index_files);

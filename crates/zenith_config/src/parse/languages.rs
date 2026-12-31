@@ -41,8 +41,8 @@ impl Parser {
             self.add_error(ConfigErrorKind::NoLanguages { example }, Some(range));
         }
 
-        // 2. Parse the table of each language, in the order of the file, so that the
-        //    second table of a language is the one reported.
+        // 2. Parse the table of each language, in the order of the file, so
+        //    that the second table of a language is the one reported.
         let mut tables: Vec<_> = table.into_iter().collect();
         tables.sort_by_key(|(name, _)| name.span().start);
         let mut enabled: Vec<(&'static Language, String, Arc<dyn LanguageOptions>)> = Vec::new();
@@ -71,7 +71,8 @@ impl Parser {
             enabled.push((language, name.to_string(), options));
         }
 
-        // 3. Keep them in the order of the registry, which the walk and the docs use.
+        // 3. Keep them in the order of the registry, which the walk and the
+        //    docs use.
         enabled.sort_by_key(|(language, ..)| {
             self.languages.iter().position(|known| known == *language)
         });

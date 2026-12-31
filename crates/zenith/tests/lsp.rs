@@ -283,9 +283,9 @@ fn publishes_violations_on_start_and_on_save() {
     let (_dir, project) = project();
     let mut editor = Editor::start(&project);
 
-    // 1. On start, each file that imports `api` has a diagnostic on its import, and
-    //    the one that imports it through `lib` has the rest of the chain as related
-    //    information. Each says how to fix it.
+    // 1. On start, each file that imports `api` has a diagnostic on its import,
+    //    and the one that imports it through `lib` has the rest of the chain as
+    //    related information. Each says how to fix it.
     let via_lib = "`web` must not import `api` (via web/d.ts -> lib/c.ts -> api/b.ts); remove \
                    this import, or one further along the chain";
     let lib_import = DiagnosticRelatedInformation {
@@ -324,8 +324,8 @@ fn publishes_violations_on_start_and_on_save() {
     editor.save(&project.join("web/a.ts"));
     assert_eq!(editor.published(&project, 1), BTreeMap::from([("web/a.ts".to_string(), vec![])]));
 
-    // 3. A mistake in the configuration is shown where it is, and the other files
-    //    keep their diagnostics.
+    // 3. A mistake in the configuration is shown where it is, and the other
+    //    files keep their diagnostics.
     fs::write(project.join("zenith.toml"), include_str!("fixtures/lsp-invalid.toml")).unwrap();
     editor.save(&project.join("zenith.toml"));
     let invalid = Diagnostic {
@@ -340,8 +340,9 @@ fn publishes_violations_on_start_and_on_save() {
         BTreeMap::from([("zenith.toml".to_string(), vec![invalid])])
     );
 
-    // 4. Once it is fixed, it is cleared. The check finds what it did before, so
-    //    nothing else is sent: the server answers the next request straight after.
+    // 4. Once it is fixed, it is cleared. The check finds what it did before,
+    //    so nothing else is sent: the server answers the next request straight
+    //    after.
     fs::write(project.join("zenith.toml"), include_str!("fixtures/lsp.toml")).unwrap();
     editor.save(&project.join("zenith.toml"));
     assert_eq!(
@@ -358,8 +359,8 @@ fn counts_the_findings_that_have_no_place_in_a_file() {
     fs::write(project.join("zenith.toml"), include_str!("fixtures/lsp-limits.toml")).unwrap();
     let editor = Editor::start(&project);
 
-    // The suppression, which names a contract that no longer exists, has a place
-    // in its file.
+    // The suppression, which names a contract that no longer exists, has a
+    // place in its file.
     let published = editor.published(&project, 1);
     assert_eq!(published.keys().collect::<Vec<_>>(), ["web/e.ts"]);
     // A limit that `api` exceeds is about no one import, so it is counted in a
@@ -397,8 +398,8 @@ fn updates_the_project_with_what_changed_since_the_last_save() {
     let mut editor = Editor::start_watching(&project);
     assert_eq!(editor.published(&project, 3).len(), 3);
     editor.logged("info: indexed");
-    // What the server logged up to the end of the update of `files` files, which
-    // read nothing else.
+    // What the server logged up to the end of the update of `files` files,
+    // which read nothing else.
     let updated = |editor: &Editor, files: &str| {
         let log = editor.logged("info: updated");
         assert!(log.iter().all(|line| !line.starts_with("info: indexed")), "{log:?}");
@@ -411,8 +412,8 @@ fn updates_the_project_with_what_changed_since_the_last_save() {
     assert_eq!(editor.published(&project, 1), BTreeMap::from([("web/a.ts".to_string(), vec![])]));
     updated(&editor, "1 changed file");
 
-    // 2. So is a file that changed outside the editor, once it is reported, at the
-    //    next save.
+    // 2. So is a file that changed outside the editor, once it is reported, at
+    //    the next save.
     fs::write(project.join("web/d.ts"), "export const d = 1;\n").unwrap();
     editor.changed(&[project.join("web/d.ts")], FileChangeType::CHANGED);
     editor.save(&project.join("web/a.ts"));

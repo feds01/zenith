@@ -80,7 +80,8 @@ fn a_module_is_a_file_or_a_directory_with_mod_rs() {
     let fixture = Fixture::new();
     assert_eq!(fixture.file(LIB, "crate::a"), A);
     assert_eq!(fixture.file(LIB, "crate::c"), C);
-    // Only the longest prefix that is a file counts, so what follows is an item.
+    // Only the longest prefix that is a file counts, so what follows is an
+    // item.
     assert_eq!(fixture.file(LIB, "crate::c::d::one::two"), CD);
     assert_eq!(fixture.file(LIB, "crate::c::missing::Thing"), C);
 }
@@ -142,7 +143,8 @@ fn a_crate_is_resolved_in_its_library() {
     }
     // A crate may use its own library by its name.
     assert_eq!(fixture.file(&core("store/mod.rs"), "core_lib::model::M"), core("model.rs"));
-    // The name is the dependency's, and the root of its library may be elsewhere.
+    // The name is the dependency's, and the root of its library may be
+    // elsewhere.
     assert_eq!(fixture.file(LIB, "util::helper::run"), "crates/util/lib/helper.rs");
     assert_eq!(fixture.file(LIB, "util::Thing"), "crates/util/lib/lib.rs");
     assert_eq!(fixture.file("crates/util/lib/helper.rs", "kit::Thing"), "crates/util/lib/lib.rs");
@@ -189,7 +191,8 @@ fn each_test_and_binary_is_a_crate_of_its_own() {
     assert_eq!(fixture.file(it, "common::helper"), common);
     assert_eq!(fixture.file(part, "crate::Thing"), "crates/app/src/bin/multi/main.rs");
     assert_eq!(fixture.file(part, "super::Thing"), "crates/app/src/bin/multi/main.rs");
-    // They are not the modules of the library, so `a::b` is an item of the test.
+    // They are not the modules of the library, so `a::b` is an item of the
+    // test.
     assert_eq!(fixture.failure(it, "crate::a::b"), "the path is in the importing file");
     // A file next to a test is a module of whichever test comes first.
     assert_eq!(fixture.file(common, "super::Thing"), it);

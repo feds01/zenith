@@ -173,8 +173,8 @@ fn a_file_is_in_the_nearest_crate_above_it() {
 
 #[test]
 fn cargo_and_the_manifests_find_the_same_crates() {
-    // A virtual workspace, renames, `workspace = true`, and every kind of target in
-    // one; and a workspace with a package in its root.
+    // A virtual workspace, renames, `workspace = true`, and every kind of
+    // target in one; and a workspace with a package in its root.
     for project in [Project::workspace(), Project::root_package()] {
         if let Some(from_cargo) = from_cargo(&project) {
             assert_eq!(from_cargo, project.crates());

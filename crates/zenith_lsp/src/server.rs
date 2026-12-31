@@ -183,8 +183,8 @@ impl Server {
         // 1. Publish what the project has to begin with.
         self.publish(check(Changes::Unknown))?;
 
-        // 2. Handle what the editor sends, until it shuts the server down, exits or
-        //    goes away.
+        // 2. Handle what the editor sends, until it shuts the server down,
+        //    exits or goes away.
         let mut shut_down = false;
         while let Ok(message) = self.connection.receiver.recv() {
             match message {
@@ -294,15 +294,16 @@ impl Server {
     /// it failed, until a check runs again. Only the files whose diagnostics
     /// change are sent, a file that no longer has any with none.
     fn publish(&mut self, checked: Result<Found, Failure>) -> Result<()> {
-        // 1. Keep what the check found, or why it failed, and what to tell the editor
-        //    of it.
+        // 1. Keep what the check found, or why it failed, and what to tell the
+        //    editor of it.
         let message = match checked {
             Ok(found) => self.keep_found(found),
             Err(failure) => self.keep_failure(failure),
         };
 
-        // 2. Send the diagnostics of each file whose diagnostics change: those of the
-        //    last check that ran, and then those of why the latest failed.
+        // 2. Send the diagnostics of each file whose diagnostics change: those
+        //    of the last check that ran, and then those of why the latest
+        //    failed.
         let mut shown = self.found.clone();
         for (uri, failed) in &self.failed {
             shown.entry(uri.clone()).or_default().extend(failed.iter().cloned());
@@ -537,9 +538,9 @@ mod tests {
         assert_eq!(server.editor.columns, Columns::Utf8);
         assert_eq!(server.folder(), Some(env::temp_dir().as_path()));
 
-        // Its checks find two violations, fail four times, once by panicking, then
-        // find a violation, an unused suppression and a finding in no file, twice,
-        // and then nothing.
+        // Its checks find two violations, fail four times, once by panicking,
+        // then find a violation, an unused suppression and a finding in
+        // no file, twice, and then nothing.
         let mut checks = [
             found(2, false, false),
             invalid(true),
@@ -556,14 +557,15 @@ mod tests {
         let error = DiagnosticSeverity::ERROR;
         assert_eq!(published(&editor), ("web/a.ts".into(), vec![error, error]));
 
-        // A failure with a location is shown there, and keeps the diagnostics of
-        // the other files. Its reports that are in no file are shown as a message.
+        // A failure with a location is shown there, and keeps the diagnostics
+        // of the other files. Its reports that are in no file are shown
+        // as a message.
         save(&editor);
         assert_eq!(published(&editor), ("zenith.toml".into(), vec![error]));
         let no_contract = "error: there is no contract `x`";
         assert_eq!(shown(&editor), (MessageType::ERROR, no_contract.into()));
-        // A failure without one is shown as a message, and restores the files that
-        // showed the last failure.
+        // A failure without one is shown as a message, and restores the files
+        // that showed the last failure.
         save(&editor);
         assert_eq!(published(&editor), ("zenith.toml".into(), vec![]));
         let message = "the project could not be checked";
@@ -584,8 +586,8 @@ mod tests {
         assert_eq!(published(&editor), ("web/a.ts".into(), vec![error, hint]));
         let message = "1 finding has no place in a file to show it; run `zenith check` to see it";
         assert_eq!(shown(&editor), (MessageType::WARNING, message.into()));
-        // A check that finds the same sends nothing, not even the message. A file
-        // that no longer has diagnostics is cleared.
+        // A check that finds the same sends nothing, not even the message. A
+        // file that no longer has diagnostics is cleared.
         save(&editor);
         save(&editor);
         assert_eq!(published(&editor), ("web/a.ts".into(), vec![]));
@@ -605,8 +607,8 @@ mod tests {
 
     #[test]
     fn shows_why_a_check_failed_after_what_the_last_found_in_a_file() {
-        // The configuration file has a warning of its own, such as an entry that
-        // matches nothing.
+        // The configuration file has a warning of its own, such as an entry
+        // that matches nothing.
         let stale = || {
             let mut sources = SourceMap::with_root(&env::temp_dir());
             let source = sources.add("zenith.toml", "[files]\nexclud = []\n");
@@ -657,8 +659,9 @@ mod tests {
         });
         assert_eq!(changes.recv().unwrap(), Changes::Unknown);
 
-        // A save is checked with the files that changed since the last check, which
-        // are named as zenith names them, and the file that was saved.
+        // A save is checked with the files that changed since the last check,
+        // which are named as zenith names them, and the file that was
+        // saved.
         let root = adjust_canonicalisation(env::temp_dir());
         let changed =
             |names: &[&str]| Changes::Files(names.iter().map(|name| root.join(name)).collect());
@@ -679,8 +682,8 @@ mod tests {
         save(&editor);
         assert_eq!(changes.recv().unwrap(), changed(&["web/a.ts"]));
 
-        // A report that can't be read, or a save that doesn't say what was saved,
-        // could be of any change.
+        // A report that can't be read, or a save that doesn't say what was
+        // saved, could be of any change.
         let invalid = Notification::new(DidChangeWatchedFiles::METHOD.into(), json!({}));
         editor.sender.send(invalid.into()).unwrap();
         save(&editor);

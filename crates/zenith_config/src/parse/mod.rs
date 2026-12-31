@@ -173,7 +173,8 @@ pub(crate) fn parse_contracts(
 ) -> Result<Vec<ContractConfig>, Vec<ConfigError>> {
     let mut parser = Parser::new(languages, config.languages.enabled().collect());
     let contracts = parser.parse_document(contents).map(|mut document| {
-        // Only `[contracts]` may be written; the other tables are the configuration's.
+        // Only `[contracts]` may be written; the other tables are the
+        // configuration's.
         let contracts = document.get_mut().remove("contracts");
         for key in document.get_ref().keys() {
             let alternatives = Alternatives::new(key.get_ref(), vec!["contracts".to_string()]);
@@ -268,7 +269,8 @@ impl Parser {
         // 1. Parse the TOML document.
         let mut document = self.parse_document(contents)?;
 
-        // 2. Take out the known tables, and reject the ones left, which are unknown.
+        // 2. Take out the known tables, and reject the ones left, which are
+        //    unknown.
         let tables = document.get_mut();
         let include = tables.remove("include");
         let workspace = tables.remove("workspace");
@@ -282,8 +284,9 @@ impl Parser {
             self.add_toml_error(&error);
         }
 
-        // 3. Parse each global table on its own. One that isn't written, or is invalid,
-        //    has its defaults, so that the rest of the file is still checked.
+        // 3. Parse each global table on its own. One that isn't written, or is
+        //    invalid, has its defaults, so that the rest of the file is still
+        //    checked.
         let include = self.parse_table(include).unwrap_or_default();
         let members = self.parse_table::<WorkspaceTable>(workspace).unwrap_or_default().members;
         let parts = PartGlobs {
@@ -326,8 +329,8 @@ impl Parser {
         // 1. Parse the TOML document.
         let mut document = self.parse_document(contents)?;
 
-        // 2. Take out the tables it may have, and reject the ones left: the root's, and
-        //    the unknown ones.
+        // 2. Take out the tables it may have, and reject the ones left: the
+        //    root's, and the unknown ones.
         let tables = document.get_mut();
         let include = tables.remove("include");
         let files = tables.remove("files");
@@ -346,8 +349,8 @@ impl Parser {
             self.add_error(kind, Some(ByteRange::from(key.span())));
         }
 
-        // 3. Parse its tables, with the options of the file that includes it, or the
-        //    root's, as their defaults.
+        // 3. Parse its tables, with the options of the file that includes it,
+        //    or the root's, as their defaults.
         let include = self.parse_table(include).unwrap_or_default();
         let globs = PartGlobs { include: self.parse_part_globs(include), members: Vec::new() };
         let exclude = self.parse_part_files(files);

@@ -41,8 +41,8 @@ impl Graph {
     /// module if one of them is it, as with `export * as ns`.
     pub fn through_reexports(&self, exports: &ModuleExports) -> Graph {
         // Each importer's imports are followed apart from the others', and each
-        // piece of the work keeps its room to follow them in. The graph sorts the
-        // imports, so the order of the pieces doesn't matter.
+        // piece of the work keeps its room to follow them in. The graph sorts
+        // the imports, so the order of the pieces doesn't matter.
         let names = Names { exports };
         let pieces: Vec<Vec<_>> = (0..self.node_count())
             .into_par_iter()
@@ -164,8 +164,8 @@ impl<'a> Names<'a> {
             }
 
             // Where each name goes: to the modules that define it, or to the
-            // pass-through module if it can't be followed. A pass-through module may
-            // re-export the importer's own names.
+            // pass-through module if it can't be followed. A pass-through
+            // module may re-export the importer's own names.
             let mut targets = mem::take(&mut scratch.targets);
             targets.clear();
             for name in taken {
@@ -184,9 +184,10 @@ impl<'a> Names<'a> {
             }
             targets.retain(|target| target.module != importer);
 
-            // One detail per module that the statement imports, with the names that go
-            // there, in the order the statement takes them, and a type import only if
-            // every one of them is a type.
+            // One detail per module that the statement imports, with the names
+            // that go there, in the order the statement takes them,
+            // and a type import only if every one of them is a
+            // type.
             targets.sort_by_key(|target| target.module);
             for definitions in targets.chunk_by(|a, b| a.module == b.module) {
                 let target = definitions[0].module;
@@ -256,8 +257,8 @@ impl<'a> Names<'a> {
         name: &'a str,
         scratch: &mut Scratch<'a>,
     ) -> Option<Range<usize>> {
-        // 1. A module of code defines what it exports, and so does a pass-through
-        //    module what it defines itself, as a Rust module may.
+        // 1. A module of code defines what it exports, and so does a
+        //    pass-through module what it defines itself, as a Rust module may.
         let Some(exports) = self.exports.get(&module).filter(|exports| exports.pass_through) else {
             return Some(scratch.add_one(Definition::new(module, name)));
         };
@@ -265,10 +266,10 @@ impl<'a> Names<'a> {
             return Some(scratch.add_one(Definition::new(module, name)));
         }
 
-        // 2. A pair met before has the definitions found then, as when two pass-through
-        //    modules re-export a third. One that is still being followed, which a cycle
-        //    of re-exports comes back to, adds none: those on the rest of the cycle are
-        //    found where it started.
+        // 2. A pair met before has the definitions found then, as when two
+        //    pass-through modules re-export a third. One that is still being
+        //    followed, which a cycle of re-exports comes back to, adds none:
+        //    those on the rest of the cycle are found where it started.
         let key = (module, CompactString::from(name));
         match scratch.followed.get(&key) {
             Some(Some(definitions)) => return Some(definitions.clone()),
@@ -277,10 +278,10 @@ impl<'a> Names<'a> {
         }
         scratch.followed.insert(key.clone(), None);
 
-        // 3. A name the pass-through module re-exports by name comes from its source:
-        //    the whole source, for `export * as name`, or for a name that the source
-        //    doesn't export, which is the source itself, as Rust's `pub use a::b`
-        //    re-exports the module `b`.
+        // 3. A name the pass-through module re-exports by name comes from its
+        //    source: the whole source, for `export * as name`, or for a name
+        //    that the source doesn't export, which is the source itself, as
+        //    Rust's `pub use a::b` re-exports the module `b`.
         let definitions = match exports.reexports.iter().find(|reexport| reexport.name == name) {
             Some(reexport) => match &reexport.imported {
                 Some(imported)
@@ -340,8 +341,8 @@ impl<'a> Names<'a> {
         name: &str,
         seen: &mut FxHashSet<ModuleId>,
     ) -> Option<bool> {
-        // 1. A module whose exports are unknown may export anything, and one asked
-        //    about already doesn't add to the answer.
+        // 1. A module whose exports are unknown may export anything, and one
+        //    asked about already doesn't add to the answer.
         let exports = self.exports.get(&module)?;
         if !seen.insert(module) {
             return Some(false);
@@ -354,8 +355,9 @@ impl<'a> Names<'a> {
             return Some(true);
         }
 
-        // 3. Any other name, but `default`, it exports if a module it exports all of
-        //    with `export *` does. If none does, but one may, that can't be told.
+        // 3. Any other name, but `default`, it exports if a module it exports
+        //    all of with `export *` does. If none does, but one may, that can't
+        //    be told.
         if name == "default" {
             return Some(false);
         }
@@ -585,7 +587,8 @@ mod tests {
 
     #[test]
     fn a_name_that_its_source_does_not_export_is_the_source() {
-        // Rust's `pub use document;` re-exports the module `document` by its name.
+        // Rust's `pub use document;` re-exports the module `document` by its
+        // name.
         let (graph, exports) = project(
             &[
                 import("src/app.rs", "src/lib.rs", &["document"]),

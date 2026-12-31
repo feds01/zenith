@@ -206,8 +206,8 @@ impl Build {
             .and_then(|text| serde_json::from_str(&text).map_err(|error| error.to_string()))
             .map_err(ToolError::Failed)?;
 
-        // 2. Ask cabal where its store is, and the compiler where its global database
-        //    is.
+        // 2. Ask cabal where its store is, and the compiler where its global
+        //    database is.
         let output = run(OsStr::new("cabal"), &["path"], Some(root))?;
         let paths = key_values(&output);
         let compiler =
@@ -221,7 +221,8 @@ impl Build {
             inplace: root.join("dist-newstyle/packagedb").join(&plan.compiler),
         };
 
-        // 3. Read the entries of the units that the project's components depend on.
+        // 3. Read the entries of the units that the project's components depend
+        //    on.
         let installed = plan.installed(file_system, &databases);
         Ok(Build::new(Some(root.to_path_buf()), installed))
     }
@@ -291,8 +292,8 @@ impl Plan {
             }
         }
 
-        // A compiler's global database need not name each entry after its unit, as
-        // those that some distributions package don't.
+        // A compiler's global database need not name each entry after its unit,
+        // as those that some distributions package don't.
         if !unnamed.is_empty() {
             let global = read_database(file_system, &databases.global);
             installed.extend(global.into_iter().filter(|library| unnamed.contains(&&*library.id)));
@@ -451,8 +452,8 @@ mod tests {
     fn a_plan_wants_what_the_project_depends_on() {
         let plan: Plan = serde_json::from_str(include_str!("fixtures/plan.json")).unwrap();
         let wanted: Vec<_> = plan.wanted().iter().map(|unit| unit.id.as_str()).collect();
-        // The project's own libraries are among them, but none of what they depend
-        // on in turn.
+        // The project's own libraries are among them, but none of what they
+        // depend on in turn.
         assert_eq!(
             wanted,
             [

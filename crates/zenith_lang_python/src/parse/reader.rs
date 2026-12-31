@@ -94,8 +94,8 @@ impl<'s> Reader<'s> {
     fn module_range(&self, import: &StmtImportFrom) -> TextRange {
         let start = import.start().to_usize();
         let names = import.names.first().map_or(import.end(), Ranged::start).to_usize();
-        // The first `.` after `from` starts a relative module, as no other token
-        // before the names has one.
+        // The first `.` after `from` starts a relative module, as no other
+        // token before the names has one.
         let dots = match import.level {
             0 => None,
             _ => self.source[start..names].find('.').map(|dot| start + dot),
@@ -124,7 +124,8 @@ impl<'s> Reader<'s> {
         let Some(first) = call.arguments.args.first() else {
             return;
         };
-        // A relative module is relative to the `package` argument, which is a variable.
+        // A relative module is relative to the `package` argument, which is a
+        // variable.
         match first {
             Expr::StringLiteral(literal)
                 if !literal.value.to_str().is_empty()

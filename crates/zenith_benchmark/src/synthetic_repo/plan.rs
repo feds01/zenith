@@ -426,8 +426,8 @@ impl PackagePlan {
         size: usize,
         offset: usize,
     ) {
-        // 1. Add the feature. Every third one is nested in the one before it, which
-        //    never is.
+        // 1. Add the feature. Every third one is nested in the one before it,
+        //    which never is.
         let feature = self.features.len();
         let name = cycled_from(FEATURE_NAMES, feature, offset);
         let parent = (feature % 3 == 2).then(|| feature - 1);
@@ -473,8 +473,8 @@ impl PackagePlan {
             left -= 2;
         }
 
-        // 3. Fill the rest with modules of the role's categories, each named after the
-        //    next name of its category's list.
+        // 3. Fill the rest with modules of the role's categories, each named
+        //    after the next name of its category's list.
         let mut counters: BTreeMap<Category, usize> = BTreeMap::new();
         for _ in 0..left {
             let importables = self.importables(feature);

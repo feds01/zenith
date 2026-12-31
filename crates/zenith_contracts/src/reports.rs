@@ -286,7 +286,8 @@ impl ReportBuilder<'_> {
         let graph = self.graph;
         let mut findings = Vec::new();
         for violation in &report.violations {
-            // Each finding's title, identity and related links, in the order of its fix.
+            // Each finding's title, identity and related links, in the order of
+            // its fix.
             let parts: Vec<(String, String, &[Link])> = match violation {
                 Violation::Dependency { importer, imported, chains } => chains
                     .iter()
@@ -583,8 +584,9 @@ impl ReportBuilder<'_> {
                     ));
                 }
             }
-            // A package that the chain goes through is the line between the file that
-            // imports it and the file in it that imports on.
+            // A package that the chain goes through is the line between the
+            // file that imports it and the file in it that imports
+            // on.
             if let Some(next) = chain.links.get(index + 1)
                 && next.importer != link.imported
             {

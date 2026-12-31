@@ -31,10 +31,11 @@ pub fn baseline(global: &GlobalArgs, args: BaselineCommand) -> Result<ExitStatus
     let old = Baseline::load(&path)?.unwrap_or_default();
     let mut baseline = old.clone();
 
-    // 4. Find the entries of the contracts afresh, or only remove the stale ones,
-    //    after following the files that git sees renamed, so that their entries
-    //    move with them, and aren't counted as new. The entries of other contracts
-    //    are kept, unless, without `--contract`, the contracts no longer exist.
+    // 4. Find the entries of the contracts afresh, or only remove the stale
+    //    ones, after following the files that git sees renamed, so that their
+    //    entries move with them, and aren't counted as new. The entries of
+    //    other contracts are kept, unless, without `--contract`, the contracts
+    //    no longer exist.
     let mut known = old.clone();
     if args.prune {
         let ids: Vec<_> = contracts.iter().map(|contract| contract.config.id.as_str()).collect();

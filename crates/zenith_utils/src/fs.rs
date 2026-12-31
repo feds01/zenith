@@ -481,8 +481,8 @@ impl Recorder {
             all.kinds.extend(asked.kinds);
         }
 
-        // 2. Add the directories above those, up to the root. Each one's are added with
-        //    it, so the climb stops at one that is already there.
+        // 2. Add the directories above those, up to the root. Each one's are
+        //    added with it, so the climb stops at one that is already there.
         let mut above = FxHashSet::default();
         for Text(dir) in &all.dirs {
             for dir in dir.ancestors().skip(1).take_while(|dir| self.is_under_root(dir)) {
@@ -493,7 +493,8 @@ impl Recorder {
             }
         }
 
-        // 3. A path found not to be a directory holds nothing, so isn't one to record.
+        // 3. A path found not to be a directory holds nothing, so isn't one to
+        //    record.
         let unique =
             |paths: Vec<PathBuf>| -> FxHashSet<Text> { paths.into_iter().map(Text).collect() };
         let no_dirs = unique(all.no_dirs);
@@ -732,7 +733,8 @@ mod tests {
         recorded_kinds.sort_by(|(a, _), (b, _)| a.cmp(b));
         assert_eq!(recorded_kinds, kinds);
 
-        // What it recorded is forgotten, and what is read unrecorded never noted.
+        // What it recorded is forgotten, and what is read unrecorded never
+        // noted.
         let ((), recorded) = recorder.record(|| {
             recorder.unrecorded(|| recorder.read(&root.join("package.json")).unwrap());
         });

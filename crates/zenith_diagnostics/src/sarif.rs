@@ -119,8 +119,8 @@ impl Sarif {
         let rule_id = report.id.clone();
         let rule_index = self.rules.iter().position(|rule| Some(&rule.id) == rule_id.as_ref());
 
-        // Results that are alike, such as two unused suppressions of a contract in a
-        // file, are told apart by the order they come in.
+        // Results that are alike, such as two unused suppressions of a contract
+        // in a file, are told apart by the order they come in.
         let mut identity = format!("{}\0{identity}", rule_id.as_deref().unwrap_or_default());
         let count = self.identities.entry(identity.clone()).or_default();
         *count += 1;

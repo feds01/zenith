@@ -362,7 +362,8 @@ impl<'a> Generator<'a> {
         .replace("__K__", &kebab)
         .replace("__N__", &number);
 
-        // 4. Have a few hooks preload a sibling, and pad the module with helpers.
+        // 4. Have a few hooks preload a sibling, and pad the module with
+        //    helpers.
         if module.category == Category::Hook
             && self.rng.f32() < 0.1
             && let Some(&target) = self.rng.choice(&siblings)
@@ -465,8 +466,8 @@ impl<'a> Generator<'a> {
                 &dependency.modules[*self.rng.choice(&importables).expect("it has importables")];
             let type_only = self.rng.f32() < 0.2;
 
-            // 2. Import it through a library's `./server` or feature subpath, by a deep
-            //    path, or from the package's barrel.
+            // 2. Import it through a library's `./server` or feature subpath,
+            //    by a deep path, or from the package's barrel.
             let name = &dependency.package.name;
             let barrel = &dependency.modules[0];
             let server = dependency.modules.iter().find(|m| m.category == Category::Server);
@@ -631,8 +632,8 @@ impl<'a> Generator<'a> {
         self.external(source, "Link", "next/link");
         self.external(source, "{ notFound }", "next/navigation");
 
-        // 1. Pick a component of the feature, to import from its barrel or to load
-        //    lazily.
+        // 1. Pick a component of the feature, to import from its barrel or to
+        //    load lazily.
         let components: Vec<&Module> = feature
             .modules
             .iter()

@@ -259,8 +259,8 @@ fn walk_listed(
             continue;
         }
 
-        // 2. Skip the files in the directories that the walk skips, deciding on each
-        //    directory once, from the root down.
+        // 2. Skip the files in the directories that the walk skips, deciding on
+        //    each directory once, from the root down.
         let mut skipped = false;
         for (end, _) in relative.match_indices('/') {
             let dir = &relative[..end];
@@ -312,7 +312,8 @@ impl IgnoreFiles {
         files: &[fs::DirEntry],
         git_global: bool,
     ) -> Self {
-        // 1. Find the directories that may hold them, and the repository's root.
+        // 1. Find the directories that may hold them, and the repository's
+        //    root.
         let mut dirs = Vec::new();
         let mut repository = None;
         for dir in root.ancestors() {
@@ -942,9 +943,10 @@ mod tests {
             let inside = paths.iter().filter_map(|path| relative_posix(&root, path));
             inside.filter(|path| !path.starts_with(".git/")).collect()
         };
-        // The directories that the walk read, with the ignore files that are there,
-        // the build output that it skipped, and the repositories' files, not what
-        // it never reads: dependencies, ignored directories and git's own.
+        // The directories that the walk read, with the ignore files that are
+        // there, the build output that it skipped, and the
+        // repositories' files, not what it never reads: dependencies,
+        // ignored directories and git's own.
         assert_eq!(
             relative(&dependencies.contents),
             [
@@ -959,16 +961,17 @@ mod tests {
                 "vendor/repo/.git",
             ]
         );
-        // The submodule's excludes, and the git directory above its `commondir`,
-        // which isn't there.
+        // The submodule's excludes, and the git directory above its
+        // `commondir`, which isn't there.
         let submodule = root.join("vendor/repo/../../.git/modules/repo");
         assert!(dependencies.contents.contains(&submodule.join("info/exclude")));
         assert!(dependencies.contents.contains(&submodule.join("commondir")));
         assert!(dependencies.contents.contains(&submodule));
         assert!(dependencies.kinds.is_empty());
 
-        // Outside, the root repository's excludes, and above the root, its ignore
-        // files and only whether there is a `.git` or `.jj`, and what kind.
+        // Outside, the root repository's excludes, and above the root, its
+        // ignore files and only whether there is a `.git` or `.jj`, and
+        // what kind.
         let outside = walk_dependencies_outside(&root, &settings);
         let parent = root.parent().unwrap();
         assert!(outside.contents.contains(&root.join(".git/info/exclude")));

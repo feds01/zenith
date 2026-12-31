@@ -98,7 +98,8 @@ struct TerraformResolver<'a> {
 
 impl ImportResolver for TerraformResolver<'_> {
     fn resolve(&self, path: &Path, specifier: &str) -> Resolved {
-        // Local paths resolve from the directory of the importing file, in its dialect.
+        // Local paths resolve from the directory of the importing file, in its
+        // dialect.
         let dir = path.parent().and_then(|dir| relative_posix(self.root, dir)).unwrap_or_default();
         let resolved: Resolved = self.resolver.resolve(&dir, specifier, Dialect::of(path)).into();
         resolved.ignoring_unresolved(specifier, self.ignore_unresolved)
@@ -166,7 +167,8 @@ mod tests {
         let resolve = |file: &str, specifier: &str| resolver.resolve(&root.join(file), specifier);
 
         assert_eq!(resolve("live/vpc/main.tf", "../../modules/vpc"), package("modules/vpc"));
-        // Each file resolves in its dialect: a bare path is local in Terragrunt.
+        // Each file resolves in its dialect: a bare path is local in
+        // Terragrunt.
         assert_eq!(resolve("live/app/terragrunt.hcl", "../vpc"), package("live/vpc"));
         assert_eq!(resolve("live/terragrunt.hcl", "vpc"), package("live/vpc"));
         assert_eq!(

@@ -296,8 +296,8 @@ mod tests {
         let mut sources = SourceMap::with_root(&root);
         let c = sources.file("c.ts").unwrap();
 
-        // Read ahead in another order than they are asked for, with one that isn't
-        // there, and one that was asked for already.
+        // Read ahead in another order than they are asked for, with one that
+        // isn't there, and one that was asked for already.
         sources.read_ahead(["b.ts", "missing.ts", "a.ts", "c.ts", "b.ts"]);
         let (a, b) = (sources.file("a.ts").unwrap(), sources.file("b.ts").unwrap());
         assert_eq!((c, a, b), (SourceId(0), SourceId(1), SourceId(2)));

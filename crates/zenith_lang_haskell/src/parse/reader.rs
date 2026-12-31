@@ -52,17 +52,17 @@ impl<'s> Reader<'s> {
             self.file.imports.extend(import);
         }
 
-        // 3. The declaration after the imports can hide more of them when it starts
-        //    with text that is no lexeme, such as an unterminated comment, so report
-        //    it.
+        // 3. The declaration after the imports can hide more of them when it
+        //    starts with text that is no lexeme, such as an unterminated
+        //    comment, so report it.
         if let Some(token) = self.layout.stopped_at()
             && let Kind::Invalid(error) = token.kind
         {
             self.file.errors.push(Located::new(token.range(), error.into()));
         }
 
-        // 4. Keep the comments up to the end of the imports, and those after it on its
-        //    line.
+        // 4. Keep the comments up to the end of the imports, and those after it
+        //    on its line.
         let (source, end) = (self.source, self.end as usize);
         let mut file = self.file;
         file.comments = self.layout.into_comments();
@@ -93,8 +93,8 @@ impl<'s> Reader<'s> {
             return None;
         }
 
-        // 2. Parse the declaration, to its end. An error is at the lexeme that the
-        //    grammar stopped at, or else at the end of the declaration.
+        // 2. Parse the declaration, to its end. An error is at the lexeme that
+        //    the grammar stopped at, or else at the end of the declaration.
         let mut input = Tokens::new(tokens);
         let result = parser.parse_next(&mut input);
         let next = input.first();

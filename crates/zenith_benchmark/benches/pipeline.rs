@@ -81,8 +81,8 @@ fn warm_cache(source_files: usize) -> CacheSettings {
     let mut caches = WARM_CACHES.lock().unwrap_or_else(PoisonError::into_inner);
     let dir = caches.entry(source_files).or_insert_with(|| {
         let mut session = session(source_files, None);
-        // Files modified within two seconds of a run that caches them are read again
-        // on the next run, so wait out that window.
+        // Files modified within two seconds of a run that caches them are read
+        // again on the next run, so wait out that window.
         thread::sleep(Duration::from_millis(2_100));
         let dir = TempDir::new().unwrap();
         session.cache = Some(cache_settings(&dir));
@@ -145,7 +145,8 @@ fn parse_cold_cache(bencher: Bencher, source_files: usize) {
     let cache = cache_settings(&dir);
     bencher
         .with_inputs(|| {
-            // Only the cache file is removed: creating its directory is a one-off.
+            // Only the cache file is removed: creating its directory is a
+            // one-off.
             let _ = fs::remove_file(cache.path::<ParsedFile>());
             let mut session = session(source_files, Some(StageKind::Discover));
             session.cache = Some(cache.clone());

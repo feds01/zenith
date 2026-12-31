@@ -216,8 +216,8 @@ macro_rules! m {
 
 #[test]
 fn a_path_in_a_macro_does_not_start_at_an_interpolation() {
-    // As after `$generics`, a path written right after an interpolation is read as
-    // its continuation, so `::a::B` is left out too.
+    // As after `$generics`, a path written right after an interpolation is read
+    // as its continuation, so `::a::B` is left out too.
     let source = "fn f() { m!(impl #generics ::a::B for #ty, #krate::c::d(), e::f()); }";
     assert_eq!(specifiers(source), ["e::f"]);
 }
@@ -274,8 +274,8 @@ mod tests {
 }
 use self::h;
 ";
-    // `super` from an inline module is the module of the file, and `self` is the
-    // inline module, which is in the file.
+    // `super` from an inline module is the module of the file, and `self` is
+    // the inline module, which is in the file.
     assert_eq!(specifiers(source), ["self::a", "self::b::C", "self::f", "super::g", "self::h"]);
 }
 
@@ -395,8 +395,8 @@ fn a_suppression_is_located_by_its_comment_and_targets_a_line() {
         ]
     );
 
-    // A comment on the last line, with nothing after it, applies to the empty range
-    // at the end of the file.
+    // A comment on the last line, with nothing after it, applies to the empty
+    // range at the end of the file.
     let source = "use a::b;\n// zenith-ignore a";
     let end = source.len() as u32;
     let target = parse(source).suppressions[0].value.target;

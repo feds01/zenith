@@ -33,8 +33,8 @@ impl Stage for Parse {
     }
 
     fn run(&self, session: &mut Session) -> Result<(), PipelineError> {
-        // 1. Parse every file, or take the unchanged ones from the cache, which is only
-        //    valid for the same languages, recording the same things.
+        // 1. Parse every file, or take the unchanged ones from the cache, which
+        //    is only valid for the same languages, recording the same things.
         let mut parsed = match session.cache.clone() {
             Some(settings) => {
                 let languages: Vec<_> =
@@ -56,8 +56,8 @@ impl Stage for Parse {
         // The files are sorted by path, which isn't quite the order of names.
         session.file_errors.sort_by(|a, b| a.file.cmp(&b.file));
 
-        // 3. Let each language settle what only all of its files tell, which the cache
-        //    doesn't keep.
+        // 3. Let each language settle what only all of its files tell, which
+        //    the cache doesn't keep.
         session.backends.link(&session.root, &session.files, &mut parsed);
         session.parsed = parsed;
         Ok(())
@@ -88,7 +88,8 @@ fn parse_all(session: &mut Session) -> Vec<ParsedFile> {
 /// the read errors to the session, then rewrite the cache if anything in it
 /// changed.
 fn parse_cached(session: &mut Session, mut cache: Cache<ParsedFile>) -> Vec<ParsedFile> {
-    // 1. Take out the entry of each file. Those left are of files that are gone.
+    // 1. Take out the entry of each file. Those left are of files that are
+    //    gone.
     let started = SystemTime::now();
     let entries: Vec<_> = session.files.iter().map(|file| cache.take(&file.name)).collect();
     let removed = cache.len();
@@ -120,9 +121,9 @@ fn parse_cached(session: &mut Session, mut cache: Cache<ParsedFile>) -> Vec<Pars
         unchanged += usize::from(lookup.origin == Origin::Unchanged);
     }
 
-    // 4. Rewrite the cache if anything in it changed, and the files are the disk's:
-    //    a file was parsed, was read to find it unchanged, or is gone. A file that
-    //    can't be read has no entry.
+    // 4. Rewrite the cache if anything in it changed, and the files are the
+    //    disk's: a file was parsed, was read to find it unchanged, or is gone.
+    //    A file that can't be read has no entry.
     debug!("{}", message!(pipeline_unchanged_files, unchanged, total = parsed.len()));
     let entries: Vec<_> = session
         .files

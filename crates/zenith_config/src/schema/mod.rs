@@ -648,8 +648,8 @@ pub fn json_schema(languages: Languages) -> Value {
         .with_transform(RecursiveTransform(remove_null))
         .into_generator();
 
-    // 1. Describe the table of each language under each of its names, which adds
-    //    its definition to those of the schema.
+    // 1. Describe the table of each language under each of its names, which
+    //    adds its definition to those of the schema.
     let mut tables = Map::new();
     for language in languages.iter() {
         let mut table = (language.schema)(&mut generator).to_value();

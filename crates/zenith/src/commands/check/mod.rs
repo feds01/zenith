@@ -22,10 +22,11 @@ use crate::{
 /// if a contract of `error` severity is broken, or has stale baseline entries
 /// that are errors.
 pub fn check(global: &GlobalArgs, args: CheckCommand) -> Result<ExitStatus> {
-    // 1. Open the project, scoped to the paths and to the files changed since the
-    //    commit of `--since`, if any are given, and build its graph. Warn about the
-    //    paths with no source file under them. The session is leaked: the process
-    //    exits next, and frees its memory faster than dropping it would.
+    // 1. Open the project, scoped to the paths and to the files changed since
+    //    the commit of `--since`, if any are given, and build its graph. Warn
+    //    about the paths with no source file under them. The session is leaked:
+    //    the process exits next, and frees its memory faster than dropping it
+    //    would.
     let session = Box::leak(Box::new(project::open(global)?));
     session.scope_to(&args.paths, args.since.as_deref())?;
     let pipeline = project::run_until(session, StageKind::Graph)?;
@@ -39,9 +40,9 @@ pub fn check(global: &GlobalArgs, args: CheckCommand) -> Result<ExitStatus> {
     // 3. Read the baseline, unless it is ignored.
     let baseline = project::baseline(session, args.no_baseline)?;
 
-    // 4. Check the contracts in parallel, without the imports that suppressions and
-    //    the baseline leave out, and find the suppressions that had no effect. Keep
-    //    only what involves the files under the paths.
+    // 4. Check the contracts in parallel, without the imports that suppressions
+    //    and the baseline leave out, and find the suppressions that had no
+    //    effect. Keep only what involves the files under the paths.
     let start = Instant::now();
     let graphs = project::graphs(session);
     let (mut checked, mut unused) = project::check(&contracts, session, baseline.as_ref());
@@ -66,9 +67,9 @@ pub fn check(global: &GlobalArgs, args: CheckCommand) -> Result<ExitStatus> {
         ..ContractReport::summary(&checked, baseline)
     };
 
-    // 6. Show what they found, with their stale baseline entries, and the unused
-    //    suppressions: as JSON or SARIF, or as reports in full or a finding a line,
-    //    then the summary.
+    // 6. Show what they found, with their stale baseline entries, and the
+    //    unused suppressions: as JSON or SARIF, or as reports in full or a
+    //    finding a line, then the summary.
     let (mut sources, config) = session.sources();
     //    The files that they point into are read all at once first: those of
     //    every import for JSON and SARIF, and those of the imports that the
@@ -88,7 +89,8 @@ pub fn check(global: &GlobalArgs, args: CheckCommand) -> Result<ExitStatus> {
             None
         }
         ReportFormat::Sarif => {
-            // Code scanning reads paths as relative to the root of the repository.
+            // Code scanning reads paths as relative to the root of the
+            // repository.
             let prefix = Git::new(&session.root).root_prefix().unwrap_or_default();
             let mut sarif = ContractReport::sarif(
                 &checked,
@@ -130,14 +132,14 @@ pub fn check(global: &GlobalArgs, args: CheckCommand) -> Result<ExitStatus> {
         } else {
             reports.extend(session.unresolved_report(&mut sources, args.show_unresolved));
         }
-        // Formatted whole first, so that it is written in a write or two rather than
-        // a line at a time.
+        // Formatted whole first, so that it is written in a write or two rather
+        // than a line at a time.
         let output = Output { sources: &sources, reports: &reports, summary: &summary, format };
         let output = output.to_string();
         println!("{output}");
     }
 
-    // 7. Fail if a contract of `error` severity is broken, or has stale baseline
-    //    entries that are errors.
+    // 7. Fail if a contract of `error` severity is broken, or has stale
+    //    baseline entries that are errors.
     Ok(if summary.failed() { ExitStatus::Failure } else { ExitStatus::Success })
 }

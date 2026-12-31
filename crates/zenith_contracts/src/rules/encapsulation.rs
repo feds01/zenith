@@ -28,8 +28,8 @@ impl Encapsulation {
                 units.error(ContractErrorKind::NotADirectory { module: unit.label }, range);
                 continue;
             }
-            // Entry points are relative to the module, and match files, and packages, which
-            // are imported as a whole.
+            // Entry points are relative to the module, and match files, and
+            // packages, which are imported as a whole.
             let root = escape(graph.name(unit.root));
             let globs: Vec<_> = config
                 .entrypoints

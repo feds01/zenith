@@ -690,8 +690,8 @@ mod tests {
         builder.add_package_import(main, "internal/db", detail).unwrap();
         let project = Project { graph: builder.finish(), workspace: Workspace::default() };
 
-        // The package is named by its directory, and is a member of the units that
-        // hold the directory, as the files in it are.
+        // The package is named by its directory, and is a member of the units
+        // that hold the directory, as the files in it are.
         let (units, _) = resolve(&project, &selector("internal"));
         assert_eq!(
             units,

@@ -36,7 +36,8 @@ impl GoWork {
             offset += text.len();
             let Some(words) = reader.words(&line) else { continue };
 
-            // 1. Inside a block, each line is a statement of its verb, up to `)`.
+            // 1. Inside a block, each line is a statement of its verb, up to
+            //    `)`.
             if let Some((verb, _)) = &block {
                 if words == [")"] {
                     block = None;
@@ -229,7 +230,8 @@ mod tests {
         let Parsed { value, errors } = GoWork::parse(source);
         assert_eq!(value.uses, ["./ok"]);
         let lines: Vec<_> = errors.iter().map(|error| error.line).collect();
-        // The last error is the block that is never closed, at the line that opens it.
+        // The last error is the block that is never closed, at the line that
+        // opens it.
         assert_eq!(lines, [1, 2, 3, 4, 5, 6]);
         let error = &errors[1];
         let (start, end) = (error.range.start() as usize, error.range.end() as usize);

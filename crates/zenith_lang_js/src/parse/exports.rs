@@ -30,7 +30,8 @@ pub(crate) trait ProgramHelpers {
 
 impl ProgramHelpers for Program<'_> {
     fn exports(&self, imports: &[ImportDetail]) -> Exports<u32> {
-        // Each statement that imports is in `imports`, at the range of its span.
+        // Each statement that imports is in `imports`, at the range of its
+        // span.
         let index_of = |span: Span| {
             imports
                 .binary_search_by_key(&span.start, |import| import.range.start())
@@ -38,8 +39,8 @@ impl ProgramHelpers for Program<'_> {
                 .and_then(|index| u32::try_from(index).ok())
         };
 
-        // 1. The local names that imports bind, which may be exported before the
-        //    import, since imports are hoisted.
+        // 1. The local names that imports bind, which may be exported before
+        //    the import, since imports are hoisted.
         let mut bindings: FxHashMap<&str, Binding> = FxHashMap::default();
         for statement in &self.body {
             let Statement::ImportDeclaration(import) = statement else {
@@ -74,7 +75,8 @@ impl ProgramHelpers for Program<'_> {
         for statement in &self.body {
             match statement {
                 Statement::ImportDeclaration(import) => {
-                    // A side-effect import, or one of no names, runs the module it imports.
+                    // A side-effect import, or one of no names, runs the module
+                    // it imports.
                     let side_effect = import.specifiers.as_ref().is_none_or(|s| s.is_empty());
                     if side_effect || index_of(import.span).is_none() {
                         exports.pass_through = false;
@@ -169,8 +171,8 @@ impl ProgramHelpers for Program<'_> {
             }
         }
 
-        // A file that re-exports nothing is no pass-through module, even if it has no
-        // code.
+        // A file that re-exports nothing is no pass-through module, even if it
+        // has no code.
         exports.pass_through &= !exports.reexports.is_empty() || !exports.stars.is_empty();
         exports
     }

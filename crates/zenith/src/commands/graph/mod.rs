@@ -27,8 +27,8 @@ pub fn graph(global: &GlobalArgs, args: GraphCommand) -> Result<ExitStatus> {
     project::warn_about_unresolved(&session);
     let graph = &session.graph;
 
-    // 2. Find the nodes to show: the roots of the selector's units, or the project
-    //    root.
+    // 2. Find the nodes to show: the roots of the selector's units, or the
+    //    project root.
     let roots = Selection::roots(args.selector.as_ref(), graph, &session.workspace);
     if let Some(selector) = &args.selector
         && roots.is_empty()

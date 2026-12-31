@@ -57,24 +57,24 @@ impl Suggestion {
         languages: Languages,
     ) -> Vec<Self> {
         // 1. Take the workspace packages as the modules, or else the top-level
-        //    directories, in the graph that the contracts of the configuration see by
-        //    default.
+        //    directories, in the graph that the contracts of the configuration
+        //    see by default.
         let graph = graphs.seeing(config.analysis.reexports);
         let modules = Modules::of(graph, workspace, languages);
         if modules.list.len() < 2 {
             return Vec::new();
         }
 
-        // 2. Aggregate the imports between them, of the kinds that contracts see by
-        //    default.
+        // 2. Aggregate the imports between them, of the kinds that contracts
+        //    see by default.
         let view = GraphView::without_kinds(graph, config.analysis.exclude_kinds);
         let members: Vec<_> = modules.list.iter().map(|module| module.members.clone()).collect();
         let units = UnitGraph::build(&view, &members);
         let context = Context { modules, units, languages };
 
-        // 3. Run each pass, and keep the contracts that it proposes that no contract of
-        //    the configuration covers, and that the code keeps, under an id that is not
-        //    taken yet.
+        // 3. Run each pass, and keep the contracts that it proposes that no
+        //    contract of the configuration covers, and that the code keeps,
+        //    under an id that is not taken yet.
         let mut suggestions: Vec<Self> = Vec::new();
         for candidate in PASSES.iter().flat_map(|pass| pass.propose(&context)) {
             let Some(contract) = candidate.parse(config, languages) else {
@@ -352,9 +352,9 @@ modules = [\"pkg:@s/admin\", \"pkg:@s/web\", \"pkg:@s/ui\", \"pkg:@s/utils\"]
 
     #[test]
     fn contracts_whose_modules_the_configuration_covers_are_not_suggested() {
-        // The `layers` and `acyclic` contracts of the configuration select every
-        // directory, under other ids and in other ways; `independence` has no
-        // contract of its type.
+        // The `layers` and `acyclic` contracts of the configuration select
+        // every directory, under other ids and in other ways;
+        // `independence` has no contract of its type.
         let covered =
             Project::new(&values(&STACKED), &[], include_str!("../fixtures/covering.toml"));
         assert!(ids(&covered).is_empty());

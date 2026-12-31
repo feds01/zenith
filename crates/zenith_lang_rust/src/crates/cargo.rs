@@ -51,7 +51,8 @@ impl Crates {
         root: &Path,
         manifests: &[(&Path, Manifest)],
     ) -> Result<Self, CargoError> {
-        // A workspace is asked about once, and a package of one is among its members.
+        // A workspace is asked about once, and a package of one is among its
+        // members.
         let mut found: FxHashMap<PathBuf, Found> = FxHashMap::default();
         for dir in asked(manifests) {
             for package in metadata(root, &dir.join("Cargo.toml"))?.packages {
@@ -79,9 +80,9 @@ pub(super) fn asked<'m>(manifests: &'m [(&Path, Manifest)]) -> impl Iterator<Ite
 /// What Cargo says of the workspace that the manifest at `manifest` is in,
 /// run from `root`.
 fn metadata(root: &Path, manifest: &Path) -> Result<Metadata, CargoError> {
-    // Without the dependencies, Cargo resolves no versions, reads no lockfile and
-    // needs neither the network nor the registry: the packages of the workspace
-    // are all it says.
+    // Without the dependencies, Cargo resolves no versions, reads no lockfile
+    // and needs neither the network nor the registry: the packages of the
+    // workspace are all it says.
     let output = Command::new(env::var_os("CARGO").unwrap_or_else(|| "cargo".into()))
         .args(["metadata", "--format-version", "1", "--no-deps", "--offline", "--manifest-path"])
         .arg(manifest)

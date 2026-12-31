@@ -37,8 +37,9 @@ impl Git {
         // 1. Find the commit, so that a reference that names none says so.
         let commit = self.resolve_commit(reference)?;
 
-        // 2. List its tree: each file, link and directory, by its path in the worktree,
-        //    with the directories that hold them. A submodule is an empty directory.
+        // 2. List its tree: each file, link and directory, by its path in the
+        //    worktree, with the directories that hold them. A submodule is an
+        //    empty directory.
         let listing = self.run(&["ls-tree", "-r", "-t", "-z", "--full-tree", &commit])?;
         let mut entries = FxHashMap::default();
         entries.insert(String::new(), Entry { kind: FileKind::Directory, id: String::new() });
@@ -63,7 +64,8 @@ impl Git {
             children.entry(dir.to_owned()).or_default().push(name.to_owned());
         }
 
-        // 3. Find what git ignores in the worktree, which is read from the disk.
+        // 3. Find what git ignores in the worktree, which is read from the
+        //    disk.
         let ignored = self.run(&[
             "ls-files",
             "-z",
@@ -165,8 +167,8 @@ impl CommitFileSystem {
             current.push_str(name);
             let last = index + 1 == names.len();
 
-            // 3. A path that the commit doesn't have is on the disk if git ignores it, and
-            //    missing otherwise.
+            // 3. A path that the commit doesn't have is on the disk if git
+            //    ignores it, and missing otherwise.
             let Some(entry) = self.entries.get(&current) else {
                 return match self.ignores(&current) {
                     true => Ok(Location::Disk(path)),
@@ -174,8 +176,8 @@ impl CommitFileSystem {
                 };
             };
 
-            // 4. A link leads on from its target, which is relative to the directory that
-            //    holds it.
+            // 4. A link leads on from its target, which is relative to the
+            //    directory that holds it.
             match entry.kind {
                 FileKind::Symlink if follow || !last => {
                     if links == MAX_LINKS {
@@ -358,8 +360,8 @@ impl Objects {
 
     /// Ask the process for the blob `id`, and read its contents.
     fn ask(&mut self, id: &str) -> io::Result<Vec<u8>> {
-        // 1. Ask for it, and read what git says of it: `<id> blob <size>`, or `<id>
-        //    missing`. Nothing at all means that the process has stopped.
+        // 1. Ask for it, and read what git says of it: `<id> blob <size>`, or
+        //    `<id> missing`. Nothing at all means that the process has stopped.
         writeln!(self.input, "{id}")?;
         self.input.flush()?;
         let mut header = String::new();
@@ -525,7 +527,8 @@ mod tests {
         assert_eq!(files.contents(&missing).unwrap_err().kind(), io::ErrorKind::NotFound);
         assert!(files.is_file(&root.join("a.ts")) && files.read(&root.join("a.ts")).is_ok());
 
-        // Without the process, no file can be read, and none is taken for missing.
+        // Without the process, no file can be read, and none is taken for
+        // missing.
         stop(&mut files.objects.lock().unwrap().process);
         for _ in 0..2 {
             let error = files.read(&root.join("a.ts")).unwrap_err();

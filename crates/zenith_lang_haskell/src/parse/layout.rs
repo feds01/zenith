@@ -303,8 +303,9 @@ impl<'s> Layout<'s> {
             Conditional::Endif => {
                 self.branches.pop();
                 let level = self.branches.len();
-                // A branch that writes no rest of the header, such as `#else` with
-                // `#error` in it, ends where the conditional does.
+                // A branch that writes no rest of the header, such as `#else`
+                // with `#error` in it, ends where the
+                // conditional does.
                 self.in_header_rest &= !self.header_split.contains(&level);
                 self.started_in.truncate(level);
                 self.header_split.end = self.header_split.end.min(level);

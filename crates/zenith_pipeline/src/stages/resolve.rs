@@ -32,8 +32,8 @@ impl Stage for Resolve {
     }
 
     fn run(&self, session: &mut Session) -> Result<(), PipelineError> {
-        // 1. Take what the imports of each file resolved to last time, if nothing that
-        //    the backends read then has changed since.
+        // 1. Take what the imports of each file resolved to last time, if
+        //    nothing that the backends read then has changed since.
         let snapshot = match &session.cache {
             Some(cache) if session.file_system.on_disk() => {
                 Some(Snapshot::<Resolutions>::new(cache.clone(), session.resolution_inputs()))
@@ -45,8 +45,8 @@ impl Stage for Resolve {
             None => (None, None),
         };
 
-        // 2. Resolve the imports of the other files, recording what the backends read
-        //    to resolve them if they are to be kept.
+        // 2. Resolve the imports of the other files, recording what the
+        //    backends read to resolve them if they are to be kept.
         let (resolutions, read) = match &snapshot {
             Some(_) => {
                 let (resolutions, read) = session.recorder.record(|| resolve(session, kept));
@@ -56,13 +56,14 @@ impl Stage for Resolve {
         };
         session.stats.cached_resolutions = resolutions.kept;
 
-        // 3. Keep them, with what the backends read, if any were resolved again.
+        // 3. Keep them, with what the backends read, if any were resolved
+        //    again.
         if let (Some(snapshot), Some(mut read), Some((started, discovery)), Some(cache)) =
             (&snapshot, read, &session.read_by_discovery, &session.cache)
             && resolutions.resolved_again
         {
-            // What was seen where no directory tells is checked as what was there
-            // before.
+            // What was seen where no directory tells is checked as what was
+            // there before.
             read.merge(discovery);
             let before = before.unwrap_or_else(|| snapshot.observe(&[], &[]));
             let before = before.and(Observed::seen(read.kinds));
@@ -128,16 +129,17 @@ fn resolve(session: &Session, kept: Option<Resolutions>) -> Result<Resolving, Pi
         .collect();
     previous.resize_with(session.files.len(), Vec::new);
 
-    // 2. Resolve the others' imports, with resolvers made only if there are any:
-    //    first those of the languages that keep them, recording what is read.
+    // 2. Resolve the others' imports, with resolvers made only if there are
+    //    any: first those of the languages that keep them, recording what is
+    //    read.
     let kept = unchanged.iter().filter(|unchanged| **unchanged).count();
     let resolvers = match kept < session.files.len() {
         true => Some(session.backends.resolvers()?),
         false => None,
     };
     let root = &session.root;
-    // Most imports resolve to a source file, which is kept by its index, so that
-    // their names don't pile up until the graph is built.
+    // Most imports resolve to a source file, which is kept by its index, so
+    // that their names don't pile up until the graph is built.
     let indices: FxHashMap<&str, u32> =
         (0..).zip(&session.files).map(|(index, file)| (file.name.as_str(), index)).collect();
     let resolve = |file: &SourceFile, parsed: &ParsedFile| match &resolvers {
@@ -159,7 +161,8 @@ fn resolve(session: &Session, kept: Option<Resolutions>) -> Result<Resolving, Pi
         })
         .collect();
 
-    // 3. Then those of the other languages, which nothing that is kept depends on.
+    // 3. Then those of the other languages, which nothing that is kept depends
+    //    on.
     session.recorder.unrecorded(|| {
         (resolved.par_iter_mut())
             .zip(&session.files)

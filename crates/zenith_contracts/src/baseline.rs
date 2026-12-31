@@ -89,7 +89,8 @@ impl Baseline {
             return Err(BaselineError::Version { path: path(), version: baseline.version });
         }
         if let Cow::Owned(_) = text {
-            // Both sides may have kept an entry, and their entries follow each other.
+            // Both sides may have kept an entry, and their entries follow each
+            // other.
             baseline.conflicted = true;
             for entries in baseline.contracts.values_mut() {
                 entries.sort();
@@ -222,8 +223,8 @@ impl Contract<'_> {
         workspace: &Workspace,
         exempts: &Exemptions,
     ) -> Vec<String> {
-        // The imports found so far are left out of the contract by their nodes, and
-        // only named once they are all found.
+        // The imports found so far are left out of the contract by their nodes,
+        // and only named once they are all found.
         let exempts = Exemptions { baseline: None, ..*exempts };
         let (mut found, mut imports) = (EdgeSet::new(), Vec::new());
         for _ in 0..MAX_ROUNDS {
@@ -434,8 +435,8 @@ g = [
 
     #[test]
     fn conflicted_baselines_are_read_as_the_union_of_both_sides() {
-        // One side fixed `a.ts`, and the other `d.ts`, with git's `diff3` style,
-        // which also shows the common ancestor.
+        // One side fixed `a.ts`, and the other `d.ts`, with git's `diff3`
+        // style, which also shows the common ancestor.
         let text = include_str!("fixtures/conflicted.baseline.toml");
         let dir = TempDir::new().unwrap();
         let path = dir.path().join("zenith.baseline.toml");

@@ -131,8 +131,8 @@ module "a" {
 
 #[test]
 fn reads_only_top_level_modules() {
-    // Terraform has no nested `module` blocks, and nor do the blocks around them
-    // count.
+    // Terraform has no nested `module` blocks, and nor do the blocks around
+    // them count.
     let source = "x {\n  module \"a\" { source = \"./a\" }\n}\n\
                   module \"b\" {\n  module \"c\" { source = \"./c\" }\n  source = \"./b\"\n}\n";
     assert_eq!(values(&parse(source)), ["./b"]);
@@ -192,7 +192,8 @@ dependencies {
             (ReferenceKind::Dependency, "../iam"),
         ]
     );
-    // The paths of `dependencies` are each in the one attribute of the one block.
+    // The paths of `dependencies` are each in the one attribute of the one
+    // block.
     let [dns, iam] = &file.references[2..] else {
         panic!("expected two paths: {:?}", file.references);
     };

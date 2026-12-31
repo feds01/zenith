@@ -11,8 +11,8 @@ use crate::{ExitStatus, cli::GlobalArgs, project};
 /// Print, as TOML, the contracts that the code already keeps, each with a
 /// comment that says why it is suggested.
 pub fn suggest(global: &GlobalArgs) -> Result<ExitStatus> {
-    // 1. Open the project, and build its graph, through re-exports if the suggested
-    //    contracts see through them.
+    // 1. Open the project, and build its graph, through re-exports if the
+    //    suggested contracts see through them.
     let mut session = project::open(global)?;
     project::build_graph_for_suggestions(&mut session)?;
 

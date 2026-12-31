@@ -143,8 +143,9 @@ impl<T: Cached> Snapshot<T> {
             return Ok(());
         };
         states.extend(after);
-        // A path in both is recorded once, by its fingerprint if it has one. The
-        // paths are sorted by their text, which is quicker to compare.
+        // A path in both is recorded once, by its fingerprint if it has one.
+        // The paths are sorted by their text, which is quicker to
+        // compare.
         fn text(path: &Path) -> &[u8] {
             path.as_os_str().as_encoded_bytes()
         }

@@ -154,7 +154,8 @@ impl Crates {
             .into_iter()
             .enumerate()
             .map(|(index, found)| {
-                // A dependency is internal if its path is the directory of a crate.
+                // A dependency is internal if its path is the directory of a
+                // crate.
                 let mut dependencies: FxHashMap<_, _> = (found.dependencies.into_iter())
                     .map(|declared| {
                         let internal = declared.path.and_then(|path| by_dir.get(&path).copied());

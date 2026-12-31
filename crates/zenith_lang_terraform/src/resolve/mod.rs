@@ -90,9 +90,9 @@ impl Resolver {
     /// The directory that the local `path` leads to from `importing_dir`, which
     /// must be in the project.
     fn local(&self, importing_dir: &str, path: &str) -> TerraformResolved {
-        // 1. Find the directory, relative to the importing one or else absolute. A `//`
-        //    before a subdirectory is an empty segment, which leaves the path as it
-        //    was.
+        // 1. Find the directory, relative to the importing one or else
+        //    absolute. A `//` before a subdirectory is an empty segment, which
+        //    leaves the path as it was.
         let dir = match join_posix(importing_dir, path) {
             Some(dir) => dir,
             None => {
@@ -167,7 +167,8 @@ mod tests {
         assert_eq!(resolve("modules/vpc/sub", ".."), internal("modules/vpc"));
         assert_eq!(resolve("modules/vpc/sub", "../"), internal("modules/vpc"));
         assert_eq!(resolve("live", "../"), internal(""));
-        // A `//` before a subdirectory of the package leads to the subdirectory.
+        // A `//` before a subdirectory of the package leads to the
+        // subdirectory.
         assert_eq!(resolve("live/prod", "../../modules//vpc"), internal("modules/vpc"));
         assert_eq!(resolve("live/prod", "../../modules/vpc//sub/"), internal("modules/vpc/sub"));
     }

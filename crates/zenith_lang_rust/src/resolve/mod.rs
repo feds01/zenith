@@ -82,7 +82,8 @@ impl<'a> Resolver<'a> {
             return Resolved::failed(message!(rust_no_package));
         };
 
-        // 2. Split the path. One that starts with `::` names a crate, never a module.
+        // 2. Split the path. One that starts with `::` names a crate, never a
+        //    module.
         let (rooted, specifier) = match specifier.strip_prefix("::") {
             Some(rest) => (true, rest),
             None => (false, specifier),
@@ -144,7 +145,8 @@ impl<'a> Resolver<'a> {
         rest: &[&str],
         item: Option<&str>,
     ) -> Resolved {
-        // 1. A crate: a dependency, the crate's own library, or the standard library.
+        // 1. A crate: a dependency, the crate's own library, or the standard
+        //    library.
         match krate.dependencies.get(name) {
             Some(Dependency::Internal(index)) => {
                 let krate = self.crates.get(*index);
@@ -162,9 +164,9 @@ impl<'a> Resolver<'a> {
             None => {}
         }
 
-        // 2. A module of the file's own module, which `use` paths may start with. A
-        //    name that starts with a capital is a type in scope, such as an enum whose
-        //    variants are imported.
+        // 2. A module of the file's own module, which `use` paths may start
+        //    with. A name that starts with a capital is a type in scope, such
+        //    as an enum whose variants are imported.
         if name.starts_with(char::is_uppercase) {
             return Resolved::ignored(message!(rust_type_in_scope));
         }
@@ -178,8 +180,8 @@ impl<'a> Resolver<'a> {
                 return self.file(&file, path);
             }
         }
-        // 3. A tool's attribute or lint, which only names a crate or module when one
-        //    has its name.
+        // 3. A tool's attribute or lint, which only names a crate or module
+        //    when one has its name.
         if !rooted && TOOLS.contains(&name) {
             return Resolved::ignored(message!(rust_tool, name));
         }

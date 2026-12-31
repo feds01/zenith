@@ -22,8 +22,9 @@ pub fn resolve(global: &GlobalArgs, args: ResolveCommand) -> Result<ExitStatus> 
         bail!(message!(cli_not_a_file, path = args.file.display()));
     }
 
-    // 2. Find the file's language, and parse the project, whose workspace packages
-    //    resolve without `node_modules`, and whose files tell what an import takes.
+    // 2. Find the file's language, and parse the project, whose workspace
+    //    packages resolve without `node_modules`, and whose files tell what an
+    //    import takes.
     let name = relative_posix(&session.root, &file);
     let language = name.as_deref().and_then(|name| session.config.languages.language_of(name));
     let Some(language) = language else {
@@ -34,8 +35,8 @@ pub fn resolve(global: &GlobalArgs, args: ResolveCommand) -> Result<ExitStatus> 
     let resolver = backend.resolver().map_err(PipelineError::from)?;
     let scheme = backend.external_scheme();
 
-    // 3. Resolve the specifier, as the file imports it if it does, and show what it
-    //    resolves to.
+    // 3. Resolve the specifier, as the file imports it if it does, and show
+    //    what it resolves to.
     let index = session.files.iter().position(|source| Some(&source.name) == name.as_ref());
     let import = index.and_then(|index| {
         let imports = session.parsed.get(index)?.imports.iter();

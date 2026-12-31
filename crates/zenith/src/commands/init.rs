@@ -23,9 +23,9 @@ const STARTER: &str = include_str!("starter.toml");
 /// Write a starter `zenith.toml` from the discovered packages, with
 /// `--suggest` followed by the contracts that the code already keeps.
 pub fn init(global: &GlobalArgs, args: InitCommand) -> Result<ExitStatus> {
-    // 1. Find where to write the configuration: `--config`, or else `zenith.toml`
-    //    in `--root` or the current directory. An existing file is only overwritten
-    //    with `--force`.
+    // 1. Find where to write the configuration: `--config`, or else
+    //    `zenith.toml` in `--root` or the current directory. An existing file
+    //    is only overwritten with `--force`.
     let cwd = env::current_dir().with_context(|| message!(cli_current_dir))?;
     let root = global.root.as_deref().unwrap_or(&cwd);
     if !root.is_dir() {
@@ -38,8 +38,9 @@ pub fn init(global: &GlobalArgs, args: InitCommand) -> Result<ExitStatus> {
         bail!(message!(cli_init_exists, path = shown));
     }
 
-    // 2. Find the source files and workspace packages, as the default configuration
-    //    does, and with `--suggest`, build their graph, as `zenith suggest` does.
+    // 2. Find the source files and workspace packages, as the default
+    //    configuration does, and with `--suggest`, build their graph, as
+    //    `zenith suggest` does.
     let mut session = Session::new(root, Config::defaults(LANGUAGES));
     session.tracked_only = global.tracked;
     if args.suggest {
@@ -48,8 +49,8 @@ pub fn init(global: &GlobalArgs, args: InitCommand) -> Result<ExitStatus> {
         project::run_until(&mut session, StageKind::Discover)?;
     }
 
-    // 3. Start from the starter configuration: the workspace packages, if there are
-    //    two or more, must not depend on each other in cycles.
+    // 3. Start from the starter configuration: the workspace packages, if there
+    //    are two or more, must not depend on each other in cycles.
     let packages = &session.workspace.packages;
     let starter = match packages.len() {
         0 | 1 => STARTER.split_inclusive('\n').next().unwrap_or_default(),

@@ -179,8 +179,8 @@ impl UnitGraph {
     /// directly or not, so a dependency is on a cycle exactly when both of
     /// its units are in the same component.
     fn components(&self) -> IndexVec<UnitId, usize> {
-        // 1. Finish the units with a depth-first search along their dependencies, in
-        //    the order the search leaves them.
+        // 1. Finish the units with a depth-first search along their
+        //    dependencies, in the order the search leaves them.
         let mut visited: IndexVec<UnitId, bool> = index_vec![false; self.unit_count];
         let mut finished = Vec::with_capacity(self.unit_count);
         let mut stack: Vec<(UnitId, usize)> = Vec::new();
@@ -190,7 +190,8 @@ impl UnitGraph {
             }
             visited[start] = true;
             stack.push((start, 0));
-            // Each entry is a unit and the index of its next dependency to follow.
+            // Each entry is a unit and the index of its next dependency to
+            // follow.
             while let Some(top) = stack.last_mut() {
                 let (unit, next) = *top;
                 top.1 += 1;
@@ -208,8 +209,8 @@ impl UnitGraph {
             }
         }
 
-        // 2. Last finished first, each unit not yet in a component starts one, with the
-        //    units that depend on it and aren't in one yet (Kosaraju).
+        // 2. Last finished first, each unit not yet in a component starts one,
+        //    with the units that depend on it and aren't in one yet (Kosaraju).
         let mut component: IndexVec<UnitId, Option<usize>> = index_vec![None; self.unit_count];
         let mut count = 0;
         let mut members = Vec::new();

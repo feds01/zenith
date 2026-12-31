@@ -208,8 +208,8 @@ mod tests {
             &[],
             include_str!("fixtures/limits-fan-in.toml"),
         );
-        // The importers over the limit of 2 are the last ones, with every import of
-        // each.
+        // The importers over the limit of 2 are the last ones, with every
+        // import of each.
         let entries = project.baseline_entries("l");
         assert_eq!(entries, ["web/ui/c.ts -> web/lib/y.ts", "web/ui/d.ts -> web/lib/x.ts"]);
         let entries: Vec<_> = entries.iter().map(String::as_str).collect();

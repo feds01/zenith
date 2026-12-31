@@ -38,10 +38,10 @@ impl Forbidden {
     /// The chains from each `from` unit to each `to` unit in `view`, one
     /// violation per pair of units, in the order of the units.
     pub(crate) fn check(&self, view: &GraphView, statements: &Statements) -> Vec<Violation> {
-        // 1. See each `to` unit with `names` through the imports of it that take one of
-        //    them, in a view of its own, so that a chain to another unit may still pass
-        //    through it. The others, and every unit of a contract without `names`, are
-        //    seen in `view`.
+        // 1. See each `to` unit with `names` through the imports of it that
+        //    take one of them, in a view of its own, so that a chain to another
+        //    unit may still pass through it. The others, and every unit of a
+        //    contract without `names`, are seen in `view`.
         let narrowed: Vec<Option<GraphView>> = match self.to.iter().any(|to| to.names.is_some()) {
             true => (self.to.iter())
                 .map(|to| to.names.is_some().then(|| Self::importing(view, statements, to)))
@@ -50,8 +50,8 @@ impl Forbidden {
         };
         let view_of = |index: usize| narrowed.get(index).and_then(Option::as_ref).unwrap_or(view);
 
-        // 2. Find everything that reaches each `to` unit, so that a pair without a
-        //    chain is ruled out without a search.
+        // 2. Find everything that reaches each `to` unit, so that a pair
+        //    without a chain is ruled out without a search.
         let reachers: Vec<NodeSet> = if self.allow_indirect {
             Vec::new()
         } else {
@@ -88,11 +88,13 @@ impl Forbidden {
                     return None;
                 }
 
-                // Ids are in name order, so this sorts the chains shortest first, then
-                // by the names of the nodes they go through.
+                // Ids are in name order, so this sorts the chains shortest
+                // first, then by the names of the nodes they go
+                // through.
                 paths.sort_by(|a, b| (a.len(), a).cmp(&(b.len(), b)));
                 let chains = paths.iter().map(|path| {
-                    // The import of the unit shows the statements that take its names.
+                    // The import of the unit shows the statements that take its
+                    // names.
                     let mut chain = Chain::from_path(view, statements, path);
                     if imported.names.is_some() {
                         for link in &mut chain.links {

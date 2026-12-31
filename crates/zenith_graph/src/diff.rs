@@ -241,7 +241,8 @@ mod tests {
             [ChildDependency { from: "web/src/lib", to: "web/src/types.ts", imports: 1 }]
         );
 
-        // The imports inside `lib` and of `npm:react` are not between its children.
+        // The imports inside `lib` and of `npm:react` are not between its
+        // children.
         let [lib] = diff(&base, &head, "web/src/lib", 1).try_into().unwrap();
         assert!(lib.is_empty());
     }
@@ -260,8 +261,8 @@ mod tests {
             follow,
         );
 
-        // `old.ts -> a.ts` is still there, as `new.ts -> a.ts`; the base names the
-        // removed dependency as it was.
+        // `old.ts -> a.ts` is still there, as `new.ts -> a.ts`; the base names
+        // the removed dependency as it was.
         let [src] = diffs.try_into().unwrap();
         assert_eq!(src.added, [ChildDependency { from: "src/new.ts", to: "src/b.ts", imports: 1 }]);
         assert_eq!(

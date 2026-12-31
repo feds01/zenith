@@ -227,7 +227,8 @@ impl Manifest {
         let mut targets = Vec::new();
         let mut add = |kind: TargetKind, root: PathBuf| targets.push(Target { kind, root });
 
-        // 1. The library, which is in `src/lib.rs` unless the manifest says otherwise.
+        // 1. The library, which is in `src/lib.rs` unless the manifest says
+        //    otherwise.
         let default = dir.join("src/lib.rs");
         let lib = match &self.lib {
             Some(lib) => Some(lib.path.as_ref().map_or(default, |path| dir.join(path))),
@@ -287,8 +288,8 @@ impl Manifest {
             dependencies.iter().chain(dev_dependencies).chain(build_dependencies)
         });
         all.map(|(key, spec)| {
-            // 1. A dependency of the workspace is declared in its manifest, where paths are
-            //    relative to it.
+            // 1. A dependency of the workspace is declared in its manifest,
+            //    where paths are relative to it.
             let shared = workspace.and_then(|(workspace_dir, manifest)| {
                 let spec = manifest.workspace.as_ref()?.dependencies.get(key)?;
                 Some((workspace_dir, spec))

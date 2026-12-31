@@ -19,12 +19,12 @@ jobs:
         with:
           persist-credentials: false
           path: zenith
-      # The tap, which the formula is pushed to.
+      # The tap, which the formula is published to. It is public, and the token that
+      # can write to it is kept out of the checkout.
       - uses: actions/checkout@v7
         with:
           repository: feds01/homebrew-tap
-          token: ${{ secrets.HOMEBREW_TAP_TOKEN }}
-          persist-credentials: true
+          persist-credentials: false
           path: tap
       # The release's artifacts that aren't of a platform, the formula among
       # them.
@@ -32,8 +32,10 @@ jobs:
         with:
           name: artifacts-build-global
           path: tap/Formula/
-      # Pinned, as it isn't GitHub's own, and each step here could push to the
-      # tap.
+      # Pinned, as it isn't GitHub's own.
       - uses: extractions/setup-just@53165ef7e734c5c07cb06b3c8e7b647c5aa16db3 # v4
-      - name: Commit and push the formula
+      # The token is in this step alone.
+      - name: Publish the formula
+        env:
+          GH_TOKEN: ${{ secrets.HOMEBREW_TAP_TOKEN }}
         run: just --justfile zenith/justfile publish-formula tap

@@ -207,14 +207,12 @@ release:
     git push origin "$tag"
     echo "Once the release workflow has run, approve the npm package on npmjs.com, under Staged Packages."
 
-# Commit the Homebrew formula, which dist wrote to `tap`/Formula/zenith.rb, to the tap checked out at `tap`, and push it (run by the release workflow)
+# Commit the Homebrew formula, which dist wrote to `tap`/Formula/zenith.rb, to the tap checked out at `tap`, through a pull request (run by the release workflow, with a token for the tap in GH_TOKEN)
 [no-cd]
 publish-formula tap:
     #!/usr/bin/env bash
     set -euo pipefail
     cd "{{tap}}"
-    git config user.name "github-actions[bot]"
-    git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
     export PATH="/home/linuxbrew/.linuxbrew/bin:$PATH"
     brew update
 
@@ -222,15 +220,7 @@ publish-formula tap:
     brew style --except-cops FormulaAudit/Homepage,FormulaAudit/Desc,FormulaAuditStrict \
         --fix Formula/zenith.rb || true
 
-    # A formula that the tap already has is skipped, so that the job can be
-    # re-run.
-    git add Formula/zenith.rb
-    if git diff --cached --quiet; then
-        echo "The tap already has zenith {{workspace_version}}"
-        exit 0
-    fi
-    git commit --message "zenith {{workspace_version}}"
-    git push
+    ./publish.sh zenith "{{workspace_version}}"
 
 # Assemble and pack the npm packages into `out`, from the release archives in `archives`, at the workspace version unless given another, and only for `targets` if given any
 [no-cd]

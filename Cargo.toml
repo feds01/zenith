@@ -71,9 +71,9 @@ ra_ap_syntax = { version = "0.0.374" }
 rustc-hash = { version = "2.1.5" }
 # Ruff's parser is not on crates.io, so it comes from a tag of Ruff's
 # repository, as grimp takes it.
-ruff_python_ast = { git = "https://github.com/astral-sh/ruff.git", tag = "0.17.3" }
-ruff_python_parser = { git = "https://github.com/astral-sh/ruff.git", tag = "0.17.3" }
-ruff_text_size = { git = "https://github.com/astral-sh/ruff.git", tag = "0.17.3" }
+ruff_python_ast = { git = "https://github.com/astral-sh/ruff.git", tag = "0.17.8" }
+ruff_python_parser = { git = "https://github.com/astral-sh/ruff.git", tag = "0.17.8" }
+ruff_text_size = { git = "https://github.com/astral-sh/ruff.git", tag = "0.17.8" }
 schemars = { version = "1.2.3", features = ["indexmap2"] }
 serde = { version = "1.0.230", features = ["derive"] }
 serde_json = { version = "1.0.158", features = ["preserve_order"] }

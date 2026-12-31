@@ -87,7 +87,7 @@ tree-sitter-go = { version = "0.25.0" }
 # 0.5.8 rejects names of one character and absolute paths, so `module m` and
 # `replace a => /opt/a`, which Go allows, would be syntax errors.
 tree-sitter-gomod-orchard = { version = "0.5.3" }
-tree-sitter-hcl = { version = "1.1.0" }
+tree-sitter-hcl = { version = "2.0.0" }
 triomphe = { version = "0.1.17", default-features = false }
 toml = { version = "1.2.3", features = ["preserve_order"] }
 trybuild = { version = "1.0.128" }

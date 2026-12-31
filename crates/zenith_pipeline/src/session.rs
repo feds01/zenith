@@ -301,8 +301,9 @@ impl Session {
             let options = self.ignore_unresolved_options();
             report.add_help(message!(pipeline_unresolved_imports.help, options));
         }
-        // A `tsconfig.json` that extends one from a package can't be loaded until
-        // the package is installed, and then none of its `paths` resolve.
+        // A `tsconfig.json` that extends one from a package can't be loaded
+        // until the package is installed, and then none of its `paths`
+        // resolve.
         let in_tsconfig_errors =
             self.unresolved.iter().filter(|import| import.reason.is_config_error()).count();
         if in_tsconfig_errors > 0 {
@@ -332,8 +333,8 @@ impl Session {
             .map(|path| self.name_of(path).ok_or_else(|| PipelineError::OutsideRoot(path.clone())));
         let mut names: Vec<_> = names.collect::<Result<_, _>>()?;
 
-        // 2. Add the files that changed since the commit. If none did, the scope is no
-        //    file, rather than every file.
+        // 2. Add the files that changed since the commit. If none did, the
+        //    scope is no file, rather than every file.
         if let Some(since) = since {
             names.extend(Git::new(&self.root).changed_files(since, !self.tracked_only)?);
         }

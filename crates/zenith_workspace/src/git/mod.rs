@@ -225,8 +225,8 @@ mod tests {
 
     #[test]
     fn a_worktree_or_submodule_with_a_git_file_is_where_the_prefix_starts() {
-        // The `.git` of a linked worktree or a submodule is a file naming its git
-        // directory, elsewhere.
+        // The `.git` of a linked worktree or a submodule is a file naming its
+        // git directory, elsewhere.
         let dir = TempDir::new().unwrap();
         let worktree = adjust_canonicalisation(dir.path()).join("module");
         fs::create_dir_all(worktree.join("web")).unwrap();

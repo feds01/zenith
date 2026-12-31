@@ -267,8 +267,8 @@ mod tests {
         };
 
         // An importing file, a directory with a file of a cycle breaker in it,
-        // and a file inside an undeclared module. A unit over its limit keeps every
-        // import that makes up its count.
+        // and a file inside an undeclared module. A unit over its limit keeps
+        // every import that makes up its count.
         assert_eq!(
             narrowed(&["web/a.ts", "m/a", "domains/orders/helpers/a.ts"]),
             [

@@ -571,8 +571,8 @@ fn the_cache_never_changes_what_a_build_finds() {
     assert_eq!(uncached.stats.cached_files, 0);
     assert_eq!(uncached.file_errors.len(), 3);
 
-    // Cold, then warm but too recent to trust the files' metadata, then warm and
-    // trusted. The unreadable file is never cached.
+    // Cold, then warm but too recent to trust the files' metadata, then warm
+    // and trusted. The unreadable file is never cached.
     let cold = project.build_cached("1.0.0");
     let warm = project.build_cached("1.0.0");
     project.backdate();
@@ -970,8 +970,8 @@ fn only_changes_to_source_files_that_exist_update_a_session() {
     let unrelated = [project.cache().path::<ParsedFile>(), root.join(".git/index")];
     assert_eq!(session.changed_files(&unrelated), Some(vec![]));
 
-    // A new or deleted file, a manifest, the configuration file, or a file outside
-    // the root needs the session built anew.
+    // A new or deleted file, a manifest, the configuration file, or a file
+    // outside the root needs the session built anew.
     fs::remove_file(root.join("b.ts")).unwrap();
     for path in ["b.ts", "d.ts", "package.json", "zenith.toml", "../a.ts"] {
         assert_eq!(session.changed_files(&[root.join(path)]), None, "{path}");

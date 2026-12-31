@@ -165,8 +165,9 @@ impl Pipeline {
         let doing =
             |on_change| stages.iter().filter(move |stage| stage.kind().on_change() == on_change);
 
-        // 1. Run the stages that go file by file on the changed files alone, and keep
-        //    what they find in place of what they found in them before.
+        // 1. Run the stages that go file by file on the changed files alone,
+        //    and keep what they find in place of what they found in them
+        //    before.
         let whole = session.focus(changed);
         let timings = &mut self.timings;
         let result = (doing(OnChange::RunOnChanged))
@@ -174,9 +175,9 @@ impl Pipeline {
         let differs = session.unfocus(whole);
         result?;
 
-        // 2. Run the stages that depend on every file again, if what they depend on
-        //    changed: a save that leaves what a file imports as it was, as most do,
-        //    leaves the graph as it was.
+        // 2. Run the stages that depend on every file again, if what they
+        //    depend on changed: a save that leaves what a file imports as it
+        //    was, as most do, leaves the graph as it was.
         if !differs {
             return Ok(());
         }
@@ -286,8 +287,9 @@ mod tests {
         session.files = vec![crate::SourceFile { name: "a.ts".into(), language: 0 }];
         pipeline.run_until(&mut session, Resolve).unwrap();
 
-        // No change updates nothing. A change runs the stages that have run again,
-        // but for the one that found the files, and is timed apart from the run.
+        // No change updates nothing. A change runs the stages that have run
+        // again, but for the one that found the files, and is timed
+        // apart from the run.
         pipeline.update(&mut session, &[]).unwrap();
         assert_eq!(pipeline.timings().len(), 3);
         pipeline.update(&mut session, &[0]).unwrap();
@@ -295,8 +297,8 @@ mod tests {
         let timed: Vec<_> = pipeline.timings().iter().map(|(kind, _)| *kind).collect();
         assert_eq!(timed, [Parse, Resolve]);
 
-        // Once the graph is built, it is built again only if what the stages that
-        // go file by file found changed, which these find nothing.
+        // Once the graph is built, it is built again only if what the stages
+        // that go file by file found changed, which these find nothing.
         pipeline.run_until(&mut session, Graph).unwrap();
         pipeline.update(&mut session, &[0]).unwrap();
         let timed: Vec<_> = pipeline.timings().iter().map(|(kind, _)| *kind).collect();

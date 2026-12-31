@@ -176,8 +176,9 @@ impl<'a> PartSearch<'a> {
                         continue;
                     }
                     let path = relative_posix(self.root, &part.path).unwrap_or_default();
-                    // A member's own file is found after the root's includes, which are written
-                    // in the same file, so the include is the one to report.
+                    // A member's own file is found after the root's includes,
+                    // which are written in the same file,
+                    // so the include is the one to report.
                     let (kind, range) = match (are_members, first.own, &first.member) {
                         (true, _, _) => {
                             let member = part.member.clone().unwrap_or_default();
@@ -415,7 +416,8 @@ mod tests {
         let parts = search(&root).find(&root_s, None, &[], &mut errors);
         assert_eq!(parts, [included(&root, "apps/web/zenith.toml", None)]);
 
-        // 2. A member includes a file that the root does, and another member's file.
+        // 2. A member includes a file that the root does, and another member's
+        //    file.
         let mut search = search(&root);
         let root_s =
             PartGlobs { include: globs(&["apps/web/shared.toml"]), members: globs(&["apps/**"]) };

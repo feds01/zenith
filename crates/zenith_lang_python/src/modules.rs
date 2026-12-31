@@ -107,7 +107,8 @@ impl Roots {
         };
         let mut roots: Vec<&Path> =
             indices.iter().map(|&index| self.dirs[index].as_path()).collect();
-        // The sort is stable, so the roots that don't contain the file stay in order.
+        // The sort is stable, so the roots that don't contain the file stay in
+        // order.
         roots.sort_by_key(|dir| match importer.starts_with(dir) {
             true => usize::MAX - dir.as_os_str().len(),
             false => usize::MAX,

@@ -205,9 +205,9 @@ impl Packages {
             return Self::new(local, Vec::new(), Build::default());
         }
 
-        // 2. Find the builds, where the project files are, and at each package and the
-        //    root. A package in a project that was built is in its build, though stack
-        //    keeps a `.stack-work` in each package too.
+        // 2. Find the builds, where the project files are, and at each package
+        //    and the root. A package in a project that was built is in its
+        //    build, though stack keeps a `.stack-work` in each package too.
         let projects: Vec<&Path> = (manifests.iter())
             .filter(|path| {
                 path.file_name()
@@ -229,8 +229,8 @@ impl Packages {
             }
         }
 
-        // 3. A package that no build is of, or a project with none, sees the compiler's
-        //    libraries.
+        // 3. A package that no build is of, or a project with none, sees the
+        //    compiler's libraries.
         let built = |package: &Package| builds.iter().any(|build| build.holds(&package.dir));
         let compiler = match builds.is_empty() || !local.iter().all(built) {
             true => Build::compiler(file_system),

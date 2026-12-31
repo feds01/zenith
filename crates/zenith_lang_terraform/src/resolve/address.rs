@@ -147,8 +147,8 @@ impl<'a> Address<'a> {
             return Some(Self::Local(source));
         }
 
-        // 2. Terragrunt names registry modules with a `tfr://` scheme, whose empty host
-        //    is the public registry.
+        // 2. Terragrunt names registry modules with a `tfr://` scheme, whose
+        //    empty host is the public registry.
         if let Some(address) = source.strip_prefix("tfr://") {
             return registry(address.trim_start_matches('/')).map(Self::Registry);
         }
@@ -195,8 +195,8 @@ impl RegistryAddress {
             _ => return None,
         };
 
-        // 2. Names are letters, digits, `-` and `_`, and a target system is letters and
-        //    digits in lowercase.
+        // 2. Names are letters, digits, `-` and `_`, and a target system is
+        //    letters and digits in lowercase.
         let is_name = |name: &str| {
             name.starts_with(|c: char| c.is_ascii_alphanumeric())
                 && name.chars().all(|c| c.is_ascii_alphanumeric() || c == '-' || c == '_')
@@ -241,15 +241,16 @@ struct RemoteAddress<'a> {
 impl<'a> RemoteAddress<'a> {
     /// The remote address that `address` is, if it has a host.
     fn parse(address: &'a str) -> Option<Self> {
-        // 1. Take off a forced getter, such as `git::` or `s3::`, and the query.
+        // 1. Take off a forced getter, such as `git::` or `s3::`, and the
+        //    query.
         let address = match address.split_once("::") {
             Some((getter, rest)) if is_scheme(getter) => rest,
             _ => address,
         };
         let address = strip_query(address);
 
-        // 2. Split the host from the path: after the scheme, or else at the `:` of an
-        //    SCP-like address, or else at the first `/`.
+        // 2. Split the host from the path: after the scheme, or else at the `:`
+        //    of an SCP-like address, or else at the first `/`.
         let split = |rest: &'a str| rest.split_once('/').unwrap_or((rest, ""));
         let ((authority, path), explicit) = match address.split_once("://") {
             Some((scheme, rest)) if is_scheme(scheme) => (split(rest), true),
@@ -260,8 +261,8 @@ impl<'a> RemoteAddress<'a> {
             },
         };
 
-        // 3. Take the credentials and the port off the host, and the subdirectory off
-        //    the path.
+        // 3. Take the credentials and the port off the host, and the
+        //    subdirectory off the path.
         let host = authority.rsplit_once('@').map_or(authority, |(_, host)| host);
         let host = host.split_once(':').map_or(host, |(host, _)| host);
         if !host.starts_with(|c: char| c.is_ascii_alphanumeric()) {
@@ -449,7 +450,8 @@ mod tests {
             terraform("bitbucket.org/acme/modules//vpc"),
             remote("bitbucket.org/acme/modules")
         );
-        // After the repository, the path is a subdirectory of it, as after `//`.
+        // After the repository, the path is a subdirectory of it, as after
+        // `//`.
         assert_eq!(terraform("github.com/acme/modules/vpc"), remote("github.com/acme/modules"));
         assert_eq!(
             terraform("github.com/acme/modules.git/vpc/sub"),
@@ -463,7 +465,8 @@ mod tests {
         let hosts =
             Hosts::new(patterns(&["mirror.acme.com"]), patterns(&["github.acme.com"]), vec![]);
         let parse = |source| Address::parse(source, Dialect::Terraform, &hosts);
-        // A mirror of the public registry names its modules as the public one does.
+        // A mirror of the public registry names its modules as the public one
+        // does.
         assert_eq!(parse("mirror.acme.com/hashicorp/consul/aws"), registry("hashicorp/consul/aws"));
         assert_eq!(
             parse("registry.terraform.io/hashicorp/consul/aws"),

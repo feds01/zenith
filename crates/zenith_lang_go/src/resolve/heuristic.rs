@@ -96,7 +96,8 @@ mod tests {
         assert_eq!(guess_module("github.com/u/r/v2/sub"), "github.com/u/r/v2");
         assert_eq!(guess_module("github.com/u/r/v2"), "github.com/u/r/v2");
         assert_eq!(guess_module("github.com/u/r/v12/a/b"), "github.com/u/r/v12");
-        // v1, v0 and v01 are not major version directories, nor is a package named `v`.
+        // v1, v0 and v01 are not major version directories, nor is a package
+        // named `v`.
         assert_eq!(guess_module("github.com/u/r/v1/sub"), "github.com/u/r");
         assert_eq!(guess_module("github.com/u/r/v0/sub"), "github.com/u/r");
         assert_eq!(guess_module("github.com/u/r/v02/sub"), "github.com/u/r");

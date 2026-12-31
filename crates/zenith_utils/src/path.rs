@@ -95,8 +95,8 @@ pub fn compare_paths(a: &Path, b: &Path) -> Ordering {
 /// The absolute path of `name`, a POSIX path relative to `root` such as
 /// [`relative_posix`] makes, with the platform's separators.
 pub fn absolute_path(root: &Path, name: &str) -> PathBuf {
-    // A name is already a path where `/` is the separator, and joining it whole is
-    // much cheaper than pushing each of its segments.
+    // A name is already a path where `/` is the separator, and joining it whole
+    // is much cheaper than pushing each of its segments.
     match MAIN_SEPARATOR {
         '/' => root.join(name),
         _ => root.join(name.replace('/', MAIN_SEPARATOR_STR)),

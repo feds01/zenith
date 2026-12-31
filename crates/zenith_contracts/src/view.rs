@@ -107,9 +107,9 @@ impl<'g, 'c> ContractView<'g, 'c> {
         let mut statements =
             Statements { excluded: config.exclude_kinds, suppressed: FxHashSet::default() };
 
-        // 1. Leave out the statements that suppressions name the contract on. An import
-        //    whose every statement is suppressed, or of an excluded kind, is left out
-        //    as a whole.
+        // 1. Leave out the statements that suppressions name the contract on.
+        //    An import whose every statement is suppressed, or of an excluded
+        //    kind, is left out as a whole.
         let mut suppressed = 0;
         let mut used_suppressions = Vec::new();
         for (index, file) in exempts.suppressions.iter().enumerate() {
@@ -142,8 +142,8 @@ impl<'g, 'c> ContractView<'g, 'c> {
         let mut unmatched = Vec::new();
         let mut ignored = 0;
         for ignore in &config.ignore_imports {
-            // Selectors in `ignore_imports` may match nothing: the entry is reported
-            // on its own instead.
+            // Selectors in `ignore_imports` may match nothing: the entry is
+            // reported on its own instead.
             let importers = Selection::resolve(ignore.importer(), graph, workspace).members();
             let imported = Selection::resolve(ignore.imported(), graph, workspace).members();
             let mut matched = false;
@@ -160,8 +160,8 @@ impl<'g, 'c> ContractView<'g, 'c> {
             }
         }
 
-        // 3. Leave out the imports that the baseline records for the contract. An entry
-        //    whose import no longer exists is stale.
+        // 3. Leave out the imports that the baseline records for the contract.
+        //    An entry whose import no longer exists is stale.
         let mut baselined = 0;
         let mut stale_entries = Vec::new();
         let entries = exempts.baseline.map_or(&[][..], |baseline| baseline.entries(&config.id));

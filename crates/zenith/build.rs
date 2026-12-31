@@ -35,7 +35,8 @@ fn git_path(workspace_root: &Path, name: &str) -> Option<PathBuf> {
 }
 
 fn commit_info(workspace_root: &Path) {
-    // If not in a git repository, do not attempt to retrieve commit information.
+    // If not in a git repository, do not attempt to retrieve commit
+    // information.
     let Some(head) = git_path(workspace_root, "HEAD") else {
         return;
     };

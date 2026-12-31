@@ -152,8 +152,8 @@ impl CacheSettings {
 
     /// Replace the cache file of `T`s with `bytes`.
     fn write<T: Cached>(&self, bytes: &[u8]) -> io::Result<()> {
-        // 1. Create the directory, which git should ignore wherever it is, and record
-        //    the version that keeps its cache there.
+        // 1. Create the directory, which git should ignore wherever it is, and
+        //    record the version that keeps its cache there.
         let dir = &self.dir;
         fs::create_dir_all(dir)?;
         let gitignore = dir.join(".gitignore");
@@ -165,8 +165,8 @@ impl CacheSettings {
             fs::write(version, &self.version)?;
         }
 
-        // 2. Write the whole file next to the cache file, then rename it over it, so
-        //    that other runs read either the old cache or the new one.
+        // 2. Write the whole file next to the cache file, then rename it over
+        //    it, so that other runs read either the old cache or the new one.
         let mut file = NamedTempFile::new_in(dir)?;
         file.write_all(bytes)?;
         file.persist(self.path::<T>()).map_err(|error| error.error)?;
@@ -354,8 +354,8 @@ impl<T: Cached> Cache<T> {
         entry: Option<Entry<T>>,
         compute: impl FnOnce(&str) -> T,
     ) -> Lookup<T> {
-        // 1. Reuse the entry without reading the file if its fingerprint is unchanged
-        //    and old enough to trust.
+        // 1. Reuse the entry without reading the file if its fingerprint is
+        //    unchanged and old enough to trust.
         let on_disk = file_system.on_disk();
         let entry = match entry {
             Some(entry) if on_disk && self.is_unchanged(path, entry.stamp) => {
@@ -370,8 +370,8 @@ impl<T: Cached> Cache<T> {
             entry => entry,
         };
 
-        // 2. Otherwise read the file, taking its fingerprint first, so that a change
-        //    made while it is read makes it differ next time.
+        // 2. Otherwise read the file, taking its fingerprint first, so that a
+        //    change made while it is read makes it differ next time.
         let read = match on_disk {
             true => read_text_with_metadata(path),
             false => file_system.read_text(path).map(|source| (source, None)),
@@ -383,8 +383,8 @@ impl<T: Cached> Cache<T> {
         let fingerprint = metadata.as_ref().and_then(Fingerprint::new);
         let stamp = Stamp { fingerprint, hash: xxh3_128(source.as_bytes()) };
 
-        // 3. Reuse the entry if the contents hash the same, and compute the value
-        //    otherwise.
+        // 3. Reuse the entry if the contents hash the same, and compute the
+        //    value otherwise.
         let cached = entry.filter(|entry| entry.stamp.hash == stamp.hash);
         let (value, origin) = match cached.and_then(|entry| entry.value.decode()) {
             Some(value) => (value, Origin::Verified),
@@ -504,7 +504,8 @@ mod tests {
     #[test]
     fn an_unchanged_fingerprint_is_trusted_once_it_is_old_enough() {
         let (_dir, path, fingerprint) = file(SOURCE);
-        // The hash doesn't match, so only the fingerprint can make the entry be used.
+        // The hash doesn't match, so only the fingerprint can make the entry be
+        // used.
         let stale = || Some(entry(Some(fingerprint), 0));
 
         let cache = cache_written(fingerprint, RACY_WINDOW + Duration::from_millis(1));
@@ -513,8 +514,9 @@ mod tests {
         assert_eq!(found.value.unwrap(), cached());
         assert_eq!(found.stamp, Some(stale().unwrap().stamp));
 
-        // A file modified within the window of the run that recorded it could have
-        // changed again without its fingerprint changing, so it is read.
+        // A file modified within the window of the run that recorded it could
+        // have changed again without its fingerprint changing, so it is
+        // read.
         for after in [Duration::ZERO, RACY_WINDOW] {
             let cache = cache_written(fingerprint, after);
             let found = lookup(&cache, &path, stale());
@@ -643,7 +645,8 @@ mod tests {
         assert!(notes.exists() && settings.dir.join("nested").exists());
         assert!(settings.dir.join(".gitignore").exists());
 
-        // What it then writes stays, as it has recorded that it keeps the cache.
+        // What it then writes stays, as it has recorded that it keeps the
+        // cache.
         let stamp = Stamp { fingerprint: None, hash: 1 };
         let started = SystemTime::UNIX_EPOCH + Duration::from_secs(10);
         let cache = Cache::<Value>::load(other.clone(), "inputs");

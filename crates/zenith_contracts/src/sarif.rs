@@ -186,8 +186,8 @@ mod tests {
                 identity("illegal-import | b | c/w.ts | b/y.ts", 0),
             ]
         );
-        // `pkgs/a -> pkgs/b` is made by fewer imports, so it is the breaker, and its
-        // second import is related.
+        // `pkgs/a -> pkgs/b` is made by fewer imports, so it is the breaker,
+        // and its second import is related.
         assert_eq!(
             identities(&project, "cycles"),
             [identity("cycle | modules | pkgs/* | pkgs/a | pkgs/b", 1)]
@@ -217,15 +217,15 @@ mod tests {
             ]
         );
 
-        // A violation's finding has its fix in its properties, and its message is its
-        // title alone.
+        // A violation's finding has its fix in its properties, and its message
+        // is its title alone.
         let fix = &results[0]["properties"]["fix"];
         assert_eq!(fix["action"], "remove_import");
         assert_eq!(fix["hint"], message!(contracts_fix_remove_import));
         assert_eq!(results[2]["properties"], serde_json::Value::Null);
 
-        // The stale entry, which the baseline file can't show, points at the id of its
-        // contract, in `[contracts.ab]`.
+        // The stale entry, which the baseline file can't show, points at the id
+        // of its contract, in `[contracts.ab]`.
         let location = &results[3]["locations"][0]["physicalLocation"];
         assert_eq!(location["artifactLocation"]["uri"], "zenith.toml");
         assert_eq!(location["region"]["startLine"], 1);

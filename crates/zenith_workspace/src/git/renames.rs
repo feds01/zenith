@@ -34,20 +34,21 @@ impl Git {
     /// The renames between the `revisions` that git compares, or why git
     /// could not list them.
     fn find_renames(&self, revisions: &[&str]) -> Result<Renames, GitError> {
-        // 1. Compare the revisions, or a revision with the files in the worktree,
-        //    finding renames.
+        // 1. Compare the revisions, or a revision with the files in the
+        //    worktree, finding renames.
         let mut args = vec!["diff", "-M", "--name-status", "-z", "--no-ext-diff"];
         args.extend(revisions);
         args.push("--");
         let output = self.run(&args)?;
 
-        // 2. Git names the files relative to the worktree's root, and the project's are
-        //    relative to its own root, which may be a directory inside it.
+        // 2. Git names the files relative to the worktree's root, and the
+        //    project's are relative to its own root, which may be a directory
+        //    inside it.
         let inside = |name| self.inside(name);
 
-        // 3. Each change is its status, then its path, or the old and new paths of a
-        //    rename (`R` and its similarity), or of a copy (`C`), which `diff.renames =
-        //    "copies"` can turn on.
+        // 3. Each change is its status, then its path, or the old and new paths
+        //    of a rename (`R` and its similarity), or of a copy (`C`), which
+        //    `diff.renames = "copies"` can turn on.
         let mut names = FxHashMap::default();
         let mut fields = fields(&output);
         while let Some(status) = fields.next() {

@@ -96,8 +96,8 @@ impl HaskellFile {
         let comment = &self.comments[index];
         let (start, end) = (comment.range.start() as usize, comment.range.end() as usize);
 
-        // 1. Find what is between the delimiters: after the dashes of a line comment,
-        //    or between the `{-` and the `-}` of a block comment.
+        // 1. Find what is between the delimiters: after the dashes of a line
+        //    comment, or between the `{-` and the `-}` of a block comment.
         let text = &source[start..end];
         let (kind, content) = match comment.block {
             true => (CommentKind::Block, ByteRange::new((start + 2) as u32, (end - 2) as u32)),
@@ -107,8 +107,8 @@ impl HaskellFile {
             }
         };
 
-        // 2. Code comes before the comment if it comes before the comments that lead up
-        //    to it on its line.
+        // 2. Code comes before the comment if it comes before the comments that
+        //    lead up to it on its line.
         let mut first = start;
         for previous in self.comments[..index].iter().rev() {
             let (previous_start, previous_end) =
@@ -121,8 +121,8 @@ impl HaskellFile {
         }
         let line_before = source[..first].rsplit('\n').next().unwrap_or_default();
 
-        // 3. The lexeme after the comment is the first thing after it that is not
-        //    whitespace or another comment.
+        // 3. The lexeme after the comment is the first thing after it that is
+        //    not whitespace or another comment.
         let mut attached_to = end;
         let mut following = self.comments[index + 1..].iter();
         loop {

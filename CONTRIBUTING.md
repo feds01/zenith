@@ -26,7 +26,7 @@ See [CLAUDE.md](CLAUDE.md) for the architecture and conventions.
 
 The extension, in [editors/vscode](editors/vscode), runs `zenith lsp` for each
 workspace folder that zenith checks. It builds with [Bun](https://bun.com),
-and its tests run with Node 22 or later. Its recipes are in its own
+and its tests run with Node 24.5 or later. Its recipes are in its own
 justfile, which the root one runs as `just vscode::<recipe>`.
 `just vscode::test` builds zenith, copies it into the extension as the binary
 that it comes with, and runs the extension's tests, in `__tests__`, in a

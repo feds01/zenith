@@ -102,8 +102,8 @@ impl GoModules {
     /// and when none is, its own and its replaced ones are; see
     /// [`GoModules::resolve`].
     pub fn new(modules: Vec<GoModule>, workspaces: Vec<GoWorkspace>) -> Self {
-        // 1. Order what was given by directory, so that the set is the same for any
-        //    order of discovery.
+        // 1. Order what was given by directory, so that the set is the same for
+        //    any order of discovery.
         let mut modules = modules;
         modules.sort_by(|a, b| a.dir.cmp(&b.dir));
         modules.dedup_by(|b, a| a.dir == b.dir);
@@ -122,8 +122,8 @@ impl GoModules {
             .map(|workspace| workspace_visible(workspace, &modules, &module_dirs))
             .collect();
 
-        // 3. What each module sees: its workspace's modules, if it has one, and its
-        //    own.
+        // 3. What each module sees: its workspace's modules, if it has one, and
+        //    its own.
         let entries = modules
             .into_iter()
             .map(|module| {
@@ -587,7 +587,8 @@ mod tests {
 
     #[test]
     fn nested_modules_are_not_part_of_the_modules_around_them() {
-        // Without a go.work or a replace, the outer module does not see the inner one.
+        // Without a go.work or a replace, the outer module does not see the
+        // inner one.
         let modules = GoModules::new(
             vec![
                 module("", "module example.com/root\n"),
@@ -701,7 +702,8 @@ mod tests {
         let a = "module example.com/a\nrequire example.com/orig v1.0.0\nreplace example.com/orig v1.0.0 => github.com/fork/orig v1.0.1\n";
         let modules = GoModules::new(vec![module("a", a)], vec![]);
         assert_eq!(modules.resolve("a", "example.com/orig/x"), external("example.com/orig", true));
-        // So does the path of the fork, which stands for the module it replaces.
+        // So does the path of the fork, which stands for the module it
+        // replaces.
         assert_eq!(
             modules.resolve("a", "github.com/fork/orig/x"),
             external("example.com/orig", true)

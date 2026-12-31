@@ -26,8 +26,8 @@ fn comment(source: &str, spans: &[Range<usize>], index: usize) -> Comment {
     };
     let end = if kind == CommentKind::Line { content.end } else { end };
 
-    // 2. Code before the comment on its line makes it trailing. Comments before it
-    //    on the line are not code.
+    // 2. Code before the comment on its line makes it trailing. Comments before
+    //    it on the line are not code.
     let line_start = source[..start].rfind('\n').map_or(0, |newline| newline + 1);
     let mut from = line_start;
     let mut trailing = false;
@@ -38,8 +38,8 @@ fn comment(source: &str, spans: &[Range<usize>], index: usize) -> Comment {
     }
     trailing |= !source[from..start].trim().is_empty();
 
-    // 3. A line break follows the comment if only blanks come before it, or the end
-    //    of the file.
+    // 3. A line break follows the comment if only blanks come before it, or the
+    //    end of the file.
     let rest = source[end..].trim_start_matches([' ', '\t']);
     let followed_by_newline = rest.is_empty() || rest.starts_with(['\n', '\r']);
 

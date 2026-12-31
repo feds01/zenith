@@ -20,8 +20,8 @@ fn a_package_is_its_init_file_and_a_module_its_file() {
     let find = |names| find(&project, "services/core", names);
     assert_eq!(find("core"), Some(("services/core/core/__init__.py".into(), true)));
     assert_eq!(find("core.db"), Some(("services/core/core/db.py".into(), true)));
-    // What follows a module is names in it, and what isn't a module is a name in
-    // the package.
+    // What follows a module is names in it, and what isn't a module is a name
+    // in the package.
     assert_eq!(find("core.db.Session.query"), Some(("services/core/core/db.py".into(), true)));
     assert_eq!(find("core.missing"), Some(("services/core/core/__init__.py".into(), true)));
     assert_eq!(find("missing"), None);

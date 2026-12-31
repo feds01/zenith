@@ -215,8 +215,8 @@ fn an_empty_languages_table_enables_no_language() {
 
 #[test]
 fn schemes_are_not_errors_while_the_enabled_languages_are_not_known() {
-    // The root names a language that isn't known, so the one it meant may be the
-    // one whose scheme it uses.
+    // The root names a language that isn't known, so the one it meant may be
+    // the one whose scheme it uses.
     let contents = include_str!("fixtures/languages-unknown-with-schemes.toml");
     assert_eq!(invalid(contents), ["1:12: unknown language `tset`; did you mean `test`? [tset]"]);
 
@@ -1181,7 +1181,8 @@ fn a_member_s_paths_are_relative_to_it_and_its_ids_start_with_it() {
     assert_eq!(layers.exclude_kinds, KindSet::TYPE);
     assert_eq!(layers.reexports, Reexports::Opaque);
 
-    // Its path selectors are under its directory, and the others are as written.
+    // Its path selectors are under its directory, and the others are as
+    // written.
     let matches = |selector: &Selector, path: &str| match selector.target() {
         SelectorTarget::Path(glob) => glob.is_match(path),
         _ => false,

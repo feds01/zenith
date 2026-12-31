@@ -177,7 +177,8 @@ mod tests {
         let resolve = |file: &str, specifier: &str| resolver.resolve(&root.join(file), specifier);
 
         assert_eq!(resolve("api/main.go", "example.com/api/store"), package("api/store"));
-        // The nearest module is the importing one, which does not see the root's.
+        // The nearest module is the importing one, which does not see the
+        // root's.
         assert_eq!(resolve("main.go", "example.com/app/util"), package("util"));
         assert_eq!(resolve("api/main.go", "net/http"), builtin("go:net/http"));
         assert_eq!(resolve("api/main.go", "C"), builtin("go:C"));

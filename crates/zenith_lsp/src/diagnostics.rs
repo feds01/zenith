@@ -259,7 +259,8 @@ mod tests {
     fn positions_count_the_characters_of_their_encoding() {
         let (sources, span) = sources();
         let source = sources.get(span.source);
-        // `/* café 😀 */ ` is 13 characters: 17 bytes, and 14 UTF-16 code units.
+        // `/* café 😀 */ ` is 13 characters: 17 bytes, and 14 UTF-16 code
+        // units.
         let range = |start, end| Range::new(Position::new(1, start), Position::new(1, end));
         let editor = |columns| Editor { columns, folder: None, watches_files: false };
         for (columns, expected, encoding) in [
@@ -330,8 +331,8 @@ mod tests {
 
     #[test]
     fn files_are_named_as_the_editor_names_its_folder() {
-        // The editor opened the project through a path that zenith does not name
-        // it by.
+        // The editor opened the project through a path that zenith does not
+        // name it by.
         let root = adjust_canonicalisation(env::temp_dir());
         let mut sources = SourceMap::with_root(&root);
         let source = sources.add("web/a.ts", TEXT);

@@ -70,15 +70,16 @@ impl Reader<'_> {
             return;
         }
 
-        // 1. Report what is malformed. A spec with a syntax error in it is left out,
-        //    and so is everything in a directive that tree-sitter could not read at
-        //    all.
+        // 1. Report what is malformed. A spec with a syntax error in it is left
+        //    out, and so is everything in a directive that tree-sitter could
+        //    not read at all.
         self.syntax_errors(node);
         if node.is_error() {
             return;
         }
 
-        // 2. Read the module path, or each spec of a single or a block directive.
+        // 2. Read the module path, or each spec of a single or a block
+        //    directive.
         let mut cursor = node.walk();
         for child in node.named_children(&mut cursor) {
             if child.has_error() {
@@ -123,8 +124,8 @@ impl Reader<'_> {
         let Some(to) = field("to_path").and_then(|node| self.operand(node)) else { return };
         let to_version = field("to_version").and_then(|node| self.operand(node));
 
-        // The grammar reads any target without a version as a file path, so tell
-        // a directory from a module path the way Go does.
+        // The grammar reads any target without a version as a file path, so
+        // tell a directory from a module path the way Go does.
         let target = self.text(to);
         let new = match (is_local_path(target), to_version) {
             (true, None) => ReplaceTarget::Path(target.to_owned()),

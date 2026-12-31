@@ -81,7 +81,8 @@ fn a_file_does_not_import_itself() {
 #[test]
 fn relative_imports_start_at_the_package_of_the_file() {
     let fixture = Fixture::new();
-    // `from . import handlers`, `from .models import user` and `from .. import x`.
+    // `from . import handlers`, `from .models import user` and `from .. import
+    // x`.
     assert_eq!(fixture.file(USER, "..handlers"), HANDLERS);
     assert_eq!(fixture.file(HANDLERS, ".models.user"), USER);
     assert_eq!(fixture.file(HANDLERS, ".models"), MODELS);

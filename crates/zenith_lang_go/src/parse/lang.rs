@@ -52,8 +52,8 @@ impl GoFile {
             false => (CommentKind::Line, 0),
         };
 
-        // 2. Code comes before the comment if it comes before the comments that lead up
-        //    to it on its line.
+        // 2. Code comes before the comment if it comes before the comments that
+        //    lead up to it on its line.
         let mut first = start;
         for previous in self.comments[..index].iter().rev() {
             let (previous_start, previous_end) =
@@ -66,8 +66,8 @@ impl GoFile {
         }
         let line_before = source[..first].rsplit('\n').next().unwrap_or_default();
 
-        // 3. The token after the comment is the first thing after it that is not
-        //    whitespace or another comment.
+        // 3. The token after the comment is the first thing after it that is
+        //    not whitespace or another comment.
         let mut attached_to = end;
         let mut following = self.comments[index + 1..].iter();
         loop {

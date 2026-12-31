@@ -152,7 +152,8 @@ impl<'a> Visit<'a> for ImportVisitor {
                         )
                     })
             });
-        // A namespace import takes everything, and so does a side-effect import.
+        // A namespace import takes everything, and so does a side-effect
+        // import.
         let names = self.names(|| match &it.specifiers {
             Some(specifiers)
                 if !specifiers.iter().any(|specifier| {
@@ -194,7 +195,8 @@ impl<'a> Visit<'a> for ImportVisitor {
     }
 
     fn visit_ts_import_equals_declaration(&mut self, it: &TSImportEqualsDeclaration<'a>) {
-        // `import x = require("s")`, rather than an alias like `import x = A.B`.
+        // `import x = require("s")`, rather than an alias like `import x =
+        // A.B`.
         if let TSModuleReference::ExternalModuleReference(reference) = &it.module_reference {
             let kind =
                 if it.import_kind.is_type() { ImportKind::Type } else { ImportKind::Require };
@@ -224,7 +226,8 @@ impl<'a> Visit<'a> for ImportVisitor {
             && !is_virtual(rest.get(1))
         {
             // Vitest also takes the module of a mock as `import("s")`, which
-            // names it rather than loading it, so it isn't a dynamic import too.
+            // names it rather than loading it, so it isn't a dynamic import
+            // too.
             if let Some(Expression::ImportExpression(import)) = argument.as_expression() {
                 self.call(Some(&import.source), kind, it.span);
                 if let Some(type_arguments) = &it.type_arguments {

@@ -91,9 +91,9 @@ impl Backend for HaskellBackend {
         )))
     }
 
-    // What an import resolves to also depends on what `cabal`, `stack` and `ghc`
-    // say of the build, which is not read through the file system, so it is not
-    // kept between runs.
+    // What an import resolves to also depends on what `cabal`, `stack` and
+    // `ghc` say of the build, which is not read through the file system, so
+    // it is not kept between runs.
 }
 
 impl SourceParser for Parser {

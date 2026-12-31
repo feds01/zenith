@@ -40,8 +40,8 @@ impl Stage for Discover {
     }
 
     fn run(&self, session: &mut Session) -> Result<(), PipelineError> {
-        // 1. Walk the project, or take what the last walk found, once what another
-        //    version of zenith left in the cache is gone.
+        // 1. Walk the project, or take what the last walk found, once what
+        //    another version of zenith left in the cache is gone.
         let root = &session.root;
         let settings = session.walk_settings();
         let kept = match &session.cache {
@@ -60,8 +60,8 @@ impl Stage for Discover {
             found.retain_tracked(&Git::new(root).tracked_files()?);
         }
 
-        // 2. Name each source file, and find its language. The walk only finds files
-        //    inside the root, of one of the languages.
+        // 2. Name each source file, and find its language. The walk only finds
+        //    files inside the root, of one of the languages.
         let languages = &session.config.languages;
         let files = found
             .source_files
@@ -73,9 +73,10 @@ impl Stage for Discover {
             })
             .collect();
 
-        // 3. Each language finds its packages among its manifests, recording what one
-        //    that keeps what its imports resolve to reads with a cache on the disk,
-        //    since what the Resolve stage keeps depends on what it finds.
+        // 3. Each language finds its packages among its manifests, recording
+        //    what one that keeps what its imports resolve to reads with a cache
+        //    on the disk, since what the Resolve stage keeps depends on what it
+        //    finds.
         let (backends, recorder) = (&mut session.backends, &session.recorder);
         let mut discover = || {
             let mut workspace = Workspace::default();
@@ -124,8 +125,8 @@ fn walk_kept(cache: &CacheSettings, root: &Path, settings: &WalkSettings) -> (Wa
     }
 
     // 2. Otherwise walk, having seen what the walk depends on outside the
-    //    directories that it reads before it starts, so that a change to it while
-    //    it walks isn't kept.
+    //    directories that it reads before it starts, so that a change to it
+    //    while it walks isn't kept.
     let started = SystemTime::now();
     let outside = walk_dependencies_outside(root, settings);
     let before = snapshot.observe(&outside.contents, &outside.kinds);

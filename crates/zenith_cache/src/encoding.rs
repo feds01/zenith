@@ -88,7 +88,8 @@ pub(crate) fn encode<'a, T: Cached + 'a>(
     written_at: u64,
     entries: impl ExactSizeIterator<Item = (&'a str, &'a Stamp, &'a T)>,
 ) -> Vec<u8> {
-    // 1. Encode what the checksum covers: when the run started, and the entries.
+    // 1. Encode what the checksum covers: when the run started, and the
+    //    entries.
     let mut body = Encoder::default();
     body.u64(written_at);
     body.length(entries.len());
@@ -436,8 +437,8 @@ impl<'a, T, F: FnMut(&mut Decoder<'a>) -> Option<T>> Iterator for Items<'_, 'a, 
         item
     }
 
-    // Fewer items than the hint come only after one that can't be read, when the
-    // list is thrown away.
+    // Fewer items than the hint come only after one that can't be read, when
+    // the list is thrown away.
     fn size_hint(&self) -> (usize, Option<usize>) {
         let left = if self.failed { 0 } else { self.left };
         (left, Some(left))
@@ -553,8 +554,8 @@ pub(crate) mod tests {
     #[test]
     fn rejects_a_value_longer_than_the_file() {
         let mut file = file_with(|encoder| Value("a".into(), 1).encode(encoder));
-        // The length in front of the value, which is the last thing in the file,
-        // says it is a byte longer than it is.
+        // The length in front of the value, which is the last thing in the
+        // file, says it is a byte longer than it is.
         let at = file.len() - 4 - 2 - 4 - 1;
         let len = u32::from_le_bytes(file[at..at + 4].try_into().unwrap()) + 1;
         file[at..at + 4].copy_from_slice(&len.to_le_bytes());

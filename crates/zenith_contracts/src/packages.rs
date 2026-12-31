@@ -82,9 +82,9 @@ fn a_chain_goes_through_a_package_by_the_imports_that_make_it() {
              -> internal/cache"]
     );
 
-    // Each link of the chain is an import: the first is made by `cmd`, on line 1,
-    // and the second by a file of the package, on line 3. No link stands for
-    // the package and its file.
+    // Each link of the chain is an import: the first is made by `cmd`, on line
+    // 1, and the second by a file of the package, on line 3. No link stands
+    // for the package and its file.
     let report = project.check("through-packages");
     let Violation::Dependency { chains, .. } = &report.violations[0] else {
         panic!("expected a dependency");
@@ -277,7 +277,8 @@ fn baseline_entries_name_the_package_so_they_survive_a_new_file_in_it() {
         assert_eq!((report.baselined, report.stale_entries.len()), (1, 0), "{id}");
     }
 
-    // Another importer of the package is a new violation, not covered by the entry.
+    // Another importer of the package is a new violation, not covered by the
+    // entry.
     let grown = with(&[("cmd/app/new.go", "internal/db/")]).baseline("through-packages", &entries);
     assert_eq!(
         grown.findings("through-packages"),

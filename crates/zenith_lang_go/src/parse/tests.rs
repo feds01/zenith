@@ -377,7 +377,8 @@ fn reads_interpreted_strings() {
 
 #[test]
 fn reports_escaped_import_paths() {
-    // Escapes are not decoded, so the import is left out, and the others are read.
+    // Escapes are not decoded, so the import is left out, and the others are
+    // read.
     for path in [r#""quote\"inside""#, r#""back\\slash""#, r#""hex\x41""#, r#""é\u00e9""#] {
         let source = format!("package a\nimport {path}\nimport \"b\"\n");
         let file = parse(&source);

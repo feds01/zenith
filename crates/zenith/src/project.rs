@@ -73,7 +73,8 @@ fn open_in(global: &GlobalArgs, file_system: Arc<dyn FileSystem>) -> Result<Sess
         }
     };
 
-    // 4. Keep a parse cache for this version of zenith, unless it is turned off.
+    // 4. Keep a parse cache for this version of zenith, unless it is turned
+    //    off.
     let mut session = Session::with_file_system(root, file_system, config);
     session.tracked_only = global.tracked;
     if !global.no_cache {
@@ -98,7 +99,8 @@ pub(crate) fn build_at(
     commit: Arc<dyn FileSystem>,
     reference: &str,
 ) -> Result<Session> {
-    // 1. Find the root and the configuration file at the same paths in the commit.
+    // 1. Find the root and the configuration file at the same paths in the
+    //    commit.
     if !commit.is_dir(&project.root) {
         bail!(message!(cli_graph_diff_no_root, reference));
     }
@@ -264,7 +266,8 @@ fn report_file_errors(sources: &mut SourceMap, errors: &[FileError]) {
     let reports: Vec<_> = errors
         .iter()
         .map(|error| {
-            // Only a syntax error is shown in context, so only its file is read.
+            // Only a syntax error is shown in context, so only its file is
+            // read.
             let source = match error.kind {
                 FileErrorKind::Syntax(_) => sources.file(&error.file),
                 FileErrorKind::Read(_) => None,

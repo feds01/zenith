@@ -129,8 +129,8 @@ impl Chain {
         let path: Vec<_> =
             [heads[0]].into_iter().chain(middle.iter().copied()).chain([tails[0]]).collect();
         let link = |importer, imported| Link::new(view, statements, importer, imported);
-        // A package that ends the middle has the files in it as tails, which it does
-        // not import.
+        // A package that ends the middle has the files in it as tails, which it
+        // does not import.
         let graph = view.graph();
         let packages = graph.has_packages();
         let imported =

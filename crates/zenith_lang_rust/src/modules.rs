@@ -151,8 +151,8 @@ impl Crates {
         files: &mut [(PathBuf, &mut ParsedFile)],
         declared: &mut TestModules,
     ) {
-        // 1. Where each file sits, and the modules that the files declare for their
-        //    tests, by the root of their target and their path from it.
+        // 1. Where each file sits, and the modules that the files declare for
+        //    their tests, by the root of their target and their path from it.
         let positions: Vec<_> =
             files.iter().map(|(path, _)| self.containing(path)?.locate(path)).collect();
         for ((path, parsed), position) in files.iter().zip(&positions) {

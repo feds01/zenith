@@ -103,14 +103,15 @@ impl Session {
     pub(crate) fn unfocus(&mut self, whole: Whole) -> bool {
         let Whole { files, mut parsed, mut resolved, mut file_errors, cache, changed } = whole;
 
-        // 1. The problems of the changed files, in place of theirs, sorted by file.
+        // 1. The problems of the changed files, in place of theirs, sorted by
+        //    file.
         let names: FxHashSet<&str> = self.files.iter().map(|file| file.name.as_str()).collect();
         file_errors.retain(|error| !names.contains(error.file.as_str()));
         file_errors.append(&mut self.file_errors);
         file_errors.sort_by(|a, b| a.file.cmp(&b.file));
 
-        // 2. What each file parsed and resolved to, in place of theirs, with the
-        //    imports that resolved to a file naming it among every file.
+        // 2. What each file parsed and resolved to, in place of theirs, with
+        //    the imports that resolved to a file naming it among every file.
         let indices = file_indices(&files);
         let mut found = mem::take(&mut self.resolved);
         found.iter_mut().flatten().for_each(|import| import.widen(&changed, &indices));

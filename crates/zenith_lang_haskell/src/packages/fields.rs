@@ -49,7 +49,8 @@ pub(crate) fn parse(text: &str) -> Vec<Item> {
     // The file is the outermost, indented less than anything in it.
     let file = Section { name: String::new(), arguments: String::new(), items: Vec::new() };
     let mut open: Vec<(Option<usize>, Section)> = vec![(None, file)];
-    // The indentation of the last field, while lines further in may continue it.
+    // The indentation of the last field, while lines further in may continue
+    // it.
     let mut field: Option<usize> = None;
 
     for line in text.lines() {

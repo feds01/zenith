@@ -96,16 +96,16 @@ fn a_module_of_an_installed_library_is_its_package() {
     assert_eq!(fixture.package("core/src/Acme/Core.hs", "Data.List.Split"), "split");
     assert_eq!(fixture.package("core/src/Acme/Core.hs", "Data.Map.Strict"), "containers");
     assert_eq!(fixture.package("core/src/Acme/Core.hs", "Data.Maybe"), "base");
-    // `base` re-exports `GHC.Num.Integer` from `ghc-bignum`, which the file doesn't
-    // depend on.
+    // `base` re-exports `GHC.Num.Integer` from `ghc-bignum`, which the file
+    // doesn't depend on.
     assert_eq!(fixture.package("core/src/Acme/Core.hs", "GHC.Num.Integer"), "base");
 }
 
 #[test]
 fn a_module_of_a_library_that_the_component_forgot_is_still_found() {
     let fixture = Fixture::built();
-    // `acme-api` doesn't depend on `split`, which GHC would say, but the module is
-    // its.
+    // `acme-api` doesn't depend on `split`, which GHC would say, but the module
+    // is its.
     assert_eq!(fixture.package("api/src/Acme/Api.hs", "Data.List.Split"), "split");
 }
 

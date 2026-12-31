@@ -233,8 +233,8 @@ impl ChainSearch {
         let direct: Vec<_> = view.direct_imports(from, to).collect();
         let mut excluded_imports: EdgeSet = direct.iter().copied().collect();
 
-        // The hop from a package into one of its files is not an import, so it is
-        // never left out: another chain may use it.
+        // The hop from a package into one of its files is not an import, so it
+        // is never left out: another chain may use it.
         let graph = view.graph();
         let mut indirect = Vec::new();
         while let Some(chain) = self.run(view, from, to, excluded_nodes, &excluded_imports) {
@@ -293,9 +293,9 @@ impl ChainSearch {
         self.seen_forwards.clone_from(from);
         self.seen_backwards.clone_from(to);
 
-        // A package imports nothing, so it starts no chain. It is left unseen, so
-        // that a chain can still go through it, if one of its files isn't in
-        // `from`.
+        // A package imports nothing, so it starts no chain. It is left unseen,
+        // so that a chain can still go through it, if one of its files
+        // isn't in `from`.
         if S::PACKAGES {
             let graph = view.graph();
             let seen = &mut self.seen_forwards;
@@ -1033,8 +1033,8 @@ mod tests {
             ("lib/y.go", "next/"),
         ]);
         let view = GraphView::new(&graph);
-        // Each importer gets a chain through a file of its own, though every one
-        // of them goes through the same package.
+        // Each importer gets a chain through a file of its own, though every
+        // one of them goes through the same package.
         assert_eq!(
             chains(&view, "a", "next"),
             [["a/one.go", "lib", "lib/x.go", "next"], ["a/two.go", "lib", "lib/y.go", "next"]]

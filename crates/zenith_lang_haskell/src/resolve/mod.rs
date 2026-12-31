@@ -107,8 +107,8 @@ impl<'a> Resolver<'a> {
             package.map_or_else(Vec::new, |package| package.components_of(path).collect());
         let build = self.packages.build_of(path);
 
-        // 1. A module of the file's own components, unless the import names another
-        //    package. GHC takes `this` for the importing package.
+        // 1. A module of the file's own components, unless the import names
+        //    another package. GHC takes `this` for the importing package.
         if let Some(package) = package
             && import.package.is_none_or(|name| name == package.name || name == "this")
         {
@@ -125,7 +125,8 @@ impl<'a> Resolver<'a> {
             }
         }
 
-        // 2. A module of the libraries that the components depend on, as they see them.
+        // 2. A module of the libraries that the components depend on, as they
+        //    see them.
         let mut found = Vec::new();
         for component in &components {
             for dependency in &component.dependencies {

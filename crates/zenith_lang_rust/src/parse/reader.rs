@@ -149,8 +149,8 @@ impl<'s> Reader<'s> {
             test_modules: ThinVec::new(),
             quoted: 0..0,
         };
-        // The walk doesn't recurse, so that deeply nested code can't overflow the
-        // stack.
+        // The walk doesn't recurse, so that deeply nested code can't overflow
+        // the stack.
         for event in root.preorder_with_tokens() {
             if let WalkEvent::Enter(element) = event {
                 reader.visit(element);
@@ -193,7 +193,8 @@ impl<'s> Reader<'s> {
                 self.use_end = range.end;
                 self.exporting = is_item;
                 if let Some(declaration) = ast::Use::cast(node) {
-                    // The declaration is read before its attributes are visited.
+                    // The declaration is read before its attributes are
+                    // visited.
                     if declaration.attrs().any(|attr| is_test_attr(&attr)) {
                         self.tests.push(range.end);
                     }
@@ -281,8 +282,8 @@ impl<'s> Reader<'s> {
             exported => {
                 self.bound.insert(exported.into());
                 self.alias(exported, &specifier);
-                // A `use` of the file re-exports what it brings into scope to the modules
-                // that may see it.
+                // A `use` of the file re-exports what it brings into scope to
+                // the modules that may see it.
                 if self.exporting {
                     self.exports.reexports.push(ReExport {
                         name: exported.into(),
@@ -431,8 +432,8 @@ impl<'s> Reader<'s> {
             return;
         }
 
-        // 1. The tokens, with a `::` as one, though a token tree may have it as two
-        //    `:`s.
+        // 1. The tokens, with a `::` as one, though a token tree may have it as
+        //    two `:`s.
         let mut tokens: Vec<(Token, TextRange)> = Vec::new();
         for element in node.children_with_tokens() {
             let range = element.text_range();
@@ -479,10 +480,11 @@ impl<'s> Reader<'s> {
             }
             next = last + 1;
 
-            // `$crate::a` and `$module::a` start with a macro variable, and `#krate::a`
-            // with an interpolation.
+            // `$crate::a` and `$module::a` start with a macro variable, and
+            // `#krate::a` with an interpolation.
             let variable = first > 0 && tokens[first - 1].0 == Token::Sigil;
-            // A single name after `::` is the end of a longer path, such as `<T>::new`.
+            // A single name after `::` is the end of a longer path, such as
+            // `<T>::new`.
             if !variable && last > first + usize::from(rooted) {
                 let range = tokens[first].1.cover(tokens[last].1);
                 self.path(location(range), &strip_blanks(&self.source[byte_range(range)]));
@@ -498,8 +500,9 @@ impl<'s> Reader<'s> {
         if self.quoted.contains(&range.start) {
             return true;
         }
-        // A body follows the `!` after the path of its macro, which is a node of its
-        // own, or, in another token tree, the tokens of the path.
+        // A body follows the `!` after the path of its macro, which is a node
+        // of its own, or, in another token tree, the tokens of the
+        // path.
         let mut before = iter::successors(tree.prev_sibling_or_token(), |element| {
             element.prev_sibling_or_token()
         })
@@ -603,8 +606,9 @@ impl<'s> Reader<'s> {
 
     /// The file that was read, with its syntax `errors`.
     fn finish(mut self, errors: ThinVec<Located<SyntaxError>>) -> ParsedFile {
-        // A name that a path in code starts with, as `m` in `m::f()`, is a module,
-        // so the `use` that brought it into scope takes the whole module.
+        // A name that a path in code starts with, as `m` in `m::f()`, is a
+        // module, so the `use` that brought it into scope takes the
+        // whole module.
         let qualifiers: FxHashSet<&str> = (self.paths.iter())
             .filter_map(|path| path.specifier.split_once("::").map(|(first, _)| first))
             .filter(|first| self.bound.contains(*first))
@@ -626,8 +630,8 @@ impl<'s> Reader<'s> {
             !self.modules.contains(first) || self.aliases.contains_key(first)
         });
 
-        // A path in code whose first segment is a name that a `use` brought into scope
-        // is already imported by it.
+        // A path in code whose first segment is a name that a `use` brought
+        // into scope is already imported by it.
         let bound = &self.bound;
         let paths = self.paths.into_iter().filter(|path| {
             let first = path.specifier.split("::").next().unwrap_or_default();
@@ -639,9 +643,10 @@ impl<'s> Reader<'s> {
         }));
         imports.sort_by_key(|import| import.range);
 
-        // Each re-export's source is the index of its import, if it is kept. A Rust
-        // module has no code that importing it runs, so importing a name from it is
-        // importing the name from where it is defined, whatever else it has.
+        // Each re-export's source is the index of its import, if it is kept. A
+        // Rust module has no code that importing it runs, so importing
+        // a name from it is importing the name from where it is
+        // defined, whatever else it has.
         let exports =
             Exports { pass_through: true, ..std::mem::take(&mut self.exports) }.map(|range| {
                 let index = imports.binary_search_by_key(&range, |import| import.range);

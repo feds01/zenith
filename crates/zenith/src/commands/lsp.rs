@@ -18,8 +18,8 @@ use crate::{ExitStatus, Reported, cli::GlobalArgs, crash::report_crash, project}
 /// editor tells it to exit. It fails if the editor did not shut it down
 /// first, as the protocol says.
 pub fn lsp(global: &GlobalArgs) -> Result<ExitStatus> {
-    // 1. Write the diagnostics, and the logs, without colour. A check that panics
-    //    is reported, and fails, rather than ending the server.
+    // 1. Write the diagnostics, and the logs, without colour. A check that
+    //    panics is reported, and fails, rather than ending the server.
     set_colour_enabled(false);
     panic::set_hook(Box::new(report_crash));
 
@@ -34,9 +34,9 @@ pub fn lsp(global: &GlobalArgs) -> Result<ExitStatus> {
         env::set_current_dir(folder)?;
     }
 
-    // 3. Publish what checking the project finds, now and on every save, with the
-    //    graph of the last check updated with what changed since, if it can be. A
-    //    check that fails says why on stderr too.
+    // 3. Publish what checking the project finds, now and on every save, with
+    //    the graph of the last check updated with what changed since, if it can
+    //    be. A check that fails says why on stderr too.
     let folder = server.folder().map(adjust_canonicalisation);
     let mut built = None;
     let shut_down = server
@@ -98,8 +98,8 @@ fn check(
     built: &mut Option<Built>,
     changes: &Changes,
 ) -> Result<Found> {
-    // 1. Update the graph of the last check, or else open the project and build its
-    //    graph. A graph that fails to update or build is not kept.
+    // 1. Update the graph of the last check, or else open the project and build
+    //    its graph. A graph that fails to update or build is not kept.
     let updated = match built.take() {
         Some(last) => last.update(changes)?,
         None => None,

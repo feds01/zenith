@@ -77,7 +77,8 @@ impl<'a> Resolver<'a> {
     /// What `names` refer to when the file at `path` imports them with
     /// `dots` leading dots.
     fn relative(&self, path: &Path, dots: usize, names: &[&str]) -> Resolved {
-        // 1. One dot is the file's own package, and each other dot the package above.
+        // 1. One dot is the file's own package, and each other dot the package
+        //    above.
         let mut package = path.parent().unwrap_or(path);
         for _ in 1..dots {
             match package.parent() {
@@ -86,8 +87,9 @@ impl<'a> Resolver<'a> {
             }
         }
 
-        // 2. A module in the package, or else a name in the package itself. A namespace
-        //    package has no file to hold names, so only `from . import *` imports it.
+        // 2. A module in the package, or else a name in the package itself. A
+        //    namespace package has no file to hold names, so only `from .
+        //    import *` imports it.
         if let Some(module) = Module::find(&self.directories, package, names) {
             return self.file(&module.file, path);
         }
@@ -106,8 +108,8 @@ impl<'a> Resolver<'a> {
     fn absolute(&self, path: &Path, names: &[&str]) -> Resolved {
         let top = names[0];
 
-        // 1. A module of the project, in the roots and then in the directory of the
-        //    file's outermost package, as it would be when run from there.
+        // 1. A module of the project, in the roots and then in the directory of
+        //    the file's outermost package, as it would be when run from there.
         let mut namespace = None;
         let own = self.directories.package_root(path, self.root);
         let roots = self.roots.having(top, path);
@@ -125,9 +127,10 @@ impl<'a> Resolver<'a> {
             return Resolved::Builtin(format!("python:{top}"));
         }
 
-        // 3. A module in a namespace package of the project, or else a third-party
-        //    package. Its top-level module is the name that it is meant to have, not
-        //    one that stands in for an install that wasn't found.
+        // 3. A module in a namespace package of the project, or else a
+        //    third-party package. Its top-level module is the name that it is
+        //    meant to have, not one that stands in for an install that wasn't
+        //    found.
         match namespace {
             Some(module) => self.file(&module.file, path),
             None => Resolved::External { package: top.to_owned(), found: true },

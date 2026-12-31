@@ -542,8 +542,8 @@ mod tests {
         assert_eq!(diff.selector, Some(parse_selector("web/src").unwrap()));
         assert_eq!(diff.depth.get(), 2);
 
-        // A selector still comes straight after `graph`, as `./diff` for a directory
-        // called `diff`.
+        // A selector still comes straight after `graph`, as `./diff` for a
+        // directory called `diff`.
         let Command::Graph(graph) = parse("zenith graph ./diff").command else {
             panic!("expected `graph`")
         };

@@ -19,9 +19,9 @@ use crate::{
 /// and removed from one git ref to another.
 pub fn diff(global: &GlobalArgs, args: GraphDiffCommand) -> Result<ExitStatus> {
     // 1. Open the project in the working tree, which finds its root and
-    //    configuration, and find where the head left the base: their merge base, as
-    //    in a pull request's diff, so that what the base gained since is not the
-    //    head's change.
+    //    configuration, and find where the head left the base: their merge
+    //    base, as in a pull request's diff, so that what the base gained since
+    //    is not the head's change.
     let working_tree = project::open(global)?;
     let git = Git::new(&working_tree.root);
     let base_commit = git.branch_point(&args.base, args.head.as_deref().unwrap_or("HEAD"))?;
@@ -50,8 +50,8 @@ pub fn diff(global: &GlobalArgs, args: GraphDiffCommand) -> Result<ExitStatus> {
     let renames = git.renames_between(base_files.commit(), head_commit);
 
     // 4. Find the nodes to compare in each graph: the roots of the selector's
-    //    units, or the project root. The selector need only match at one of them,
-    //    such as a package that the head adds.
+    //    units, or the project root. The selector need only match at one of
+    //    them, such as a package that the head adds.
     let selector = args.selector.as_ref();
     let base_roots = Selection::roots(selector, &base.graph, &base.workspace);
     let head_roots = Selection::roots(selector, &head.graph, &head.workspace);

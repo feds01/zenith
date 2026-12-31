@@ -157,10 +157,10 @@ impl Config {
             return Err(invalid(read));
         };
 
-        // 2. Read the files it includes, and its members' files, then those that they
-        //    include, and parse each with the options of the file that includes it, or
-        //    the root's, as their defaults. A file's own `[files] exclude` applies to
-        //    those it includes too.
+        // 2. Read the files it includes, and its members' files, then those
+        //    that they include, and parse each with the options of the file
+        //    that includes it, or the root's, as their defaults. A file's own
+        //    `[files] exclude` applies to those it includes too.
         let files = config.files.clone();
         let walk = move || walk.files(file_system, root, &files);
         let mut search = PartSearch::new(file_system, root, path, walk);
@@ -191,7 +191,8 @@ impl Config {
             read.push((file, errors));
         }
 
-        // 3. Every contract must have an id of its own, whichever file it is in.
+        // 3. Every contract must have an id of its own, whichever file it is
+        //    in.
         let mut first: HashMap<&str, usize> = HashMap::new();
         let mut duplicates = Vec::new();
         for contract in &config.contracts {

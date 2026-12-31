@@ -24,8 +24,9 @@ impl Stage for BuildGraph {
         let through_reexports = session.needs_graph_through_reexports();
         let (mut unresolved, mut suppressions, mut file_exports) =
             (Vec::new(), Vec::new(), Vec::new());
-        // The node that each import of every file resolved to, if it did, as the graph
-        // through re-exports needs them, with each file's in a range.
+        // The node that each import of every file resolved to, if it did, as
+        // the graph through re-exports needs them, with each file's in
+        // a range.
         let mut targets = Vec::new();
         let (mut non_literal_imports, mut missing_packages) = (0, 0);
 
@@ -34,15 +35,15 @@ impl Stage for BuildGraph {
         let mut builder = GraphBuilder::new();
         builder.set_optional_extensions(session.config.languages.optional_extensions());
         builder.set_directory_modules(session.config.languages.directory_modules());
-        // Every source file is a node, which the imports that resolved to it find
-        // by its index.
+        // Every source file is a node, which the imports that resolved to it
+        // find by its index.
         let handles = session
             .files
             .iter()
             .map(|file| builder.add_file(&file.name))
             .collect::<Result<Vec<_>, _>>()?;
-        // The graph takes a copy of each import, which shares its names with the
-        // session's.
+        // The graph takes a copy of each import, which shares its names with
+        // the session's.
         let files = session.files.iter().zip(&handles);
         let mut external = String::new();
         for (((file, &handle), parsed), resolved) in
@@ -53,8 +54,9 @@ impl Stage for BuildGraph {
             }
             non_literal_imports += parsed.non_literal_imports.len();
             if !parsed.suppressions.is_empty() {
-                // The files are sorted, so the suppressions are too. Each name is the id
-                // of the contract it names, as a member's files may name its contracts
+                // The files are sorted, so the suppressions are too. Each name
+                // is the id of the contract it names, as a
+                // member's files may name its contracts
                 // by their own ids.
                 let mut file_suppressions = parsed.suppressions.clone();
                 for name in file_suppressions.iter_mut().flat_map(|each| &mut each.value.contracts)
@@ -70,8 +72,9 @@ impl Stage for BuildGraph {
             let scheme = session.backends.of(file).external_scheme();
             let start = targets.len();
             for (import, resolved) in parsed.imports.iter().zip(resolved) {
-                // The node that the import resolved to, if it is in the graph, and that
-                // it is imported, unless it is a whole package, imported on its own.
+                // The node that the import resolved to, if it is in the graph,
+                // and that it is imported, unless it is a whole
+                // package, imported on its own.
                 let target: Option<NodeHandle> = match resolved {
                     ResolvedImport::File(index) => {
                         let target = handles[*index as usize].into();
@@ -122,8 +125,8 @@ impl Stage for BuildGraph {
         unresolved.sort_by(|a, b| a.file.cmp(&b.file));
         let (graph, ids) = builder.finish_with_ids();
 
-        // Through re-exports, each re-export's source is the node its import resolved
-        // to, if it did.
+        // Through re-exports, each re-export's source is the node its import
+        // resolved to, if it did.
         if through_reexports {
             let exports: ModuleExports = file_exports
                 .into_iter()

@@ -32,8 +32,8 @@ impl<'a> Reader<'a> {
         let mut cursor = root.walk();
         let mut nodes = root.children(&mut cursor).filter(Node::is_named).peekable();
 
-        // 1. Read the comments in front of the package clause, which may hold the build
-        //    constraint.
+        // 1. Read the comments in front of the package clause, which may hold
+        //    the build constraint.
         while let Some(comment) = nodes.next_if(|node| node.kind() == "comment") {
             self.comment(comment);
             if self.file.build_constraint.is_none() {
@@ -41,8 +41,8 @@ impl<'a> Reader<'a> {
             }
         }
 
-        // 2. Read the package clause. Without one, the imports are still read if they
-        //    come next.
+        // 2. Read the package clause. Without one, the imports are still read
+        //    if they come next.
         let Some(&first) = nodes.peek() else {
             let end = self.source.len();
             self.error(end, end, GoSyntaxError::MissingPackageClause);
@@ -63,8 +63,9 @@ impl<'a> Reader<'a> {
             }
         }
 
-        // 3. Read the import declarations, and the comments between them. The comments
-        //    after the last one are kept only up to the end of its line.
+        // 3. Read the import declarations, and the comments between them. The
+        //    comments after the last one are kept only up to the end of its
+        //    line.
         let mut pending = Vec::new();
         for node in nodes {
             if node.kind() == "comment" {
@@ -72,8 +73,9 @@ impl<'a> Reader<'a> {
                 continue;
             }
             if node.kind() != "import_declaration" && !starts_with(node, "import") {
-                // A node that tree-sitter could not read at all ends the imports
-                // too, so report it, as the imports after it are missed.
+                // A node that tree-sitter could not read at all ends the
+                // imports too, so report it, as the imports
+                // after it are missed.
                 if node.is_error() {
                     self.error(node.start_byte(), node.end_byte(), GoSyntaxError::Invalid);
                 }
@@ -84,8 +86,8 @@ impl<'a> Reader<'a> {
             last = node;
         }
 
-        // 4. Keep the comments on the line where the last declaration ends. A block
-        //    comment that spans lines ends the line.
+        // 4. Keep the comments on the line where the last declaration ends. A
+        //    block comment that spans lines ends the line.
         let row = last.end_position().row;
         for comment in pending {
             if comment.start_position().row != row {
@@ -143,7 +145,8 @@ impl<'a> Reader<'a> {
             },
         };
 
-        // 2. Read the path. Escapes are not decoded: no real import path needs one.
+        // 2. Read the path. Escapes are not decoded: no real import path needs
+        //    one.
         let Some(path_node) = spec.child_by_field_name("path") else {
             return;
         };

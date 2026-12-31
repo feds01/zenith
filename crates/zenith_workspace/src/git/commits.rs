@@ -22,13 +22,13 @@ impl Git {
     /// `since` is anything that names a commit, as for
     /// [`Self::resolve_commit`].
     pub fn changed_files(&self, since: &str, untracked: bool) -> Result<Vec<String>, GitError> {
-        // 1. Find where the branch left the commit. Before the first commit, `HEAD`
-        //    names none.
+        // 1. Find where the branch left the commit. Before the first commit,
+        //    `HEAD` names none.
         let base = self.branch_point(since, "HEAD")?;
 
-        // 2. Compare it with the files in the worktree, without finding renames, so
-        //    that a renamed file is deleted under its old name and added under its new
-        //    one.
+        // 2. Compare it with the files in the worktree, without finding
+        //    renames, so that a renamed file is deleted under its old name and
+        //    added under its new one.
         let diff =
             self.run(&["diff", "--name-only", "--no-renames", "-z", "--no-ext-diff", &base])?;
 

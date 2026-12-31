@@ -146,8 +146,8 @@ impl<'a> Reader<'a> {
             return self.non_literal(expression, kind);
         };
 
-        // 2. Read the string between its quotes. Escapes are not decoded: no real
-        //    module source or path needs one.
+        // 2. Read the string between its quotes. Escapes are not decoded: no
+        //    real module source or path needs one.
         let (start, end) = (literal.start_byte(), literal.end_byte());
         let value = unquote(self.text(literal));
         if ESCAPES.iter().any(|escape| value.contains(escape)) {

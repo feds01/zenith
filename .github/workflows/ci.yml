@@ -135,7 +135,7 @@ jobs:
       - name: Check a kept project
         uses: ./
         with:
-          version: 0.4.0
+          version: 0.8.1
           config: tests/cases/features/severity-warn/zenith.toml
           upload-sarif: false
 
